@@ -2842,6 +2842,36 @@
       border-color: #10b981;
     }
 
+    /* 책마다 켜고 끄는 별표 (⭐) — 클라우드 동기화에 함께 저장된다 */
+    .rt-star {
+      flex: 0 0 auto;
+      width: 25px;
+      height: 25px;
+      border-radius: 9999px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-family: inherit;
+      transition: transform .12s ease, color .12s ease, background .12s ease;
+    }
+
+    .rt-star.on {
+      color: #f59e0b;
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .rt-star:active { transform: scale(0.88); }
+
+    .rt-item.done .rt-star { opacity: 0.75; }
+
     .rt-main {
       flex: 1;
       min-width: 0;
@@ -3246,7 +3276,7 @@
         <!-- 위 사람 탭·책 종류 탭 선택이 그대로 적용된다 (아래 중복 선택 없음) -->
         <div class="rt-applied" id="rtApplied"></div>
         <div class="rt-input-row">
-          <input class="rt-input" id="rtTitle" type="text" maxlength="50" autocomplete="off" placeholder="읽을 책 제목 (예: 마당을 나온 암탉)"
+          <input class="rt-input" id="rtTitle" type="text" maxlength="60" autocomplete="off" placeholder="읽을 책 제목 (예: 마당을 나온 암탉)"
                  oninput="renderEarnPreview()"
                  onkeydown="if(event.key==='Enter'){event.preventDefault();addReadingTodo();}">
           <button class="rt-add-btn" onclick="addReadingTodo()">+ 추가</button>
@@ -3263,7 +3293,7 @@
       <div class="rt-applied" id="rdApplied"></div>
 
       <div class="rd-label">책 제목</div>
-      <input class="rd-input" id="rdTitle" type="text" maxlength="50" autocomplete="off" placeholder="예: 마당을 나온 암탉"
+      <input class="rd-input" id="rdTitle" type="text" maxlength="60" autocomplete="off" placeholder="예: 마당을 나온 암탉"
              oninput="renderEarnPreview()"
              onkeydown="if(event.key==='Enter'){event.preventDefault();addReadingLog();}">
 
@@ -4826,6 +4856,15 @@
       return dt.getDay() === wd;
     }
 
+    // 제출일(due)이 오늘(KST)보다 지난 숙제 — '📝 오늘의 기록' 목록에서만 숨긴다.
+    // 데이터·history는 그대로 두므로 📅 한 달 성취표의 과거 기록·달성률은 전과 똑같이 보인다.
+    function isPastDueTask(task) {
+      if (!task || task.section === 'routine') return false;
+      const due = parseDueYmd(task);
+      if (!due) return false;
+      return makeDateStr(due.y, due.m, due.d) < getTodayDateStr();
+    }
+
     // 매주 월요일 반복 항목(눈높이)을 두 아이 모두에게 한 번 넣어둔다.
     // weeklySeeded에 아이별로 표시해 두므로, 혜형 님이 직접 지우면 다시 살리지 않는다.
     const WEEKLY_TASK_SEEDS = [
@@ -5700,7 +5739,7 @@
       const out = [];
       (Array.isArray(list) ? list : []).forEach((it, i) => {
         if (!it || typeof it !== 'object') return;
-        const title = String(it.title || '').trim().slice(0, 50);
+        const title = String(it.title || '').trim().slice(0, 60);
         if (!title) return;
         const rawId = String(it.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
         const who = READ_PEOPLE.some(p => p.key === it.who) ? it.who : 'mj';
@@ -5847,7 +5886,7 @@
     function addReadingLog() {
       const titleEl = document.getElementById('rdTitle');
       if (!titleEl) return;
-      const title = String(titleEl.value || '').trim().slice(0, 50);
+      const title = String(titleEl.value || '').trim().slice(0, 60);
       if (!title) { titleEl.focus(); return; }
       // 위 탭에서 고른 사람·종류가 그대로 들어간다 (폼에 따로 선택할 게 없다)
       const who = formWho();
@@ -6066,7 +6105,7 @@
       const out = [];
       (Array.isArray(list) ? list : []).forEach((it, i) => {
         if (!it || typeof it !== 'object') return;
-        const title = String(it.title || '').trim().slice(0, 50);
+        const title = String(it.title || '').trim().slice(0, 60);
         if (!title) return;
         const rawId = String(it.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
         const item = {
@@ -6078,6 +6117,8 @@
           ts: Number(it.ts) || 0
         };
         if (item.done) item.doneTs = Number(it.doneTs) || 0;
+        // 별표(⭐): 옛 데이터에는 이 칸이 없다 — 없으면 '꺼짐'으로 그대로 쓴다(켜 둔 책만 값이 남는다)
+        if (it.star) item.star = true;
         const linkId = String(it.logId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
         if (linkId) item.logId = linkId;
         out.push(item);
@@ -6111,7 +6152,7 @@
     function addReadingTodo() {
       const input = document.getElementById('rtTitle');
       if (!input) return;
-      const title = String(input.value || '').trim().slice(0, 50);
+      const title = String(input.value || '').trim().slice(0, 60);
       if (!title) { input.focus(); return; }
       // 위 탭에서 고른 사람·종류가 그대로 들어간다 (폼에 따로 선택할 게 없다)
       const who = formWho();
@@ -6193,6 +6234,18 @@
         }
         delete it.logId;
       }
+      commit(s, true);
+    }
+
+    // 책마다 켜고 끄는 별표(⭐). 클라우드(Firestore)에도 함께 저장돼서 다른 기기에서도 같은 상태로 보인다.
+    function toggleReadingTodoStar(id, event) {
+      ensureReadingTodo(s);
+      const it = s.readingTodo.find(x => x.id === id);
+      if (!it) return;
+      if (it.star) delete it.star;
+      else it.star = true;
+      rtRenderedSig = '';
+      if (event && it.star) triggerEmojiBurst(event.clientX, event.clientY, '⭐');
       commit(s, true);
     }
 
@@ -6308,6 +6361,7 @@
             </div>
           </div>
           ${earnBadge}
+          <button class="rt-star ${it.star ? 'on' : ''}" onclick="toggleReadingTodoStar('${escapeHtml(it.id)}', event)" aria-label="별표" title="별표">★</button>
           <button class="shop-del" onclick="deleteReadingTodo('${escapeHtml(it.id)}')" aria-label="삭제">✕</button>
         </div>`;
       };
@@ -6471,7 +6525,8 @@
         }
       }
 
-      const activeTasks = curTasks.filter(t => isTaskActiveToday(t));
+      // 제출일이 지난 숙제는 오늘 화면에 올리지 않는다(기록은 history에 그대로 남는다)
+      const activeTasks = curTasks.filter(t => isTaskActiveToday(t) && !isPastDueTask(t));
       const schoolTasks = activeTasks.filter(t => t.section === 'school');
       const academyTasks = activeTasks.filter(t => t.section === 'academy');
       const routineTasks = activeTasks.filter(t => t.section === 'routine' || !t.section);
