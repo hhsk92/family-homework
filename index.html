@@ -3290,6 +3290,169 @@
       margin-top: 1px;
     }
 
+    /* --- 여행: 화면에서 바로 고치기 (날짜·일정·체크) --- */
+    .trip-hero-edit { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+    .trip-edit-link {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 9999px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .trip-add-btn {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .trip-add-btn.small {
+      display: block;
+      width: 100%;
+      margin-top: 9px;
+      padding: 7px 10px;
+      color: #64748b;
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+
+    .trip-icon-btn {
+      flex-shrink: 0;
+      font-family: inherit;
+      font-size: 11px;
+      line-height: 1;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 6px;
+      cursor: pointer;
+    }
+
+    .trip-icon-btn.danger { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+
+    .trip-chk-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-top: 1px dashed #eef2f7;
+    }
+
+    .trip-chk-row .trip-chk { padding: 7px 0; border-top: 0; }
+
+    .trip-empty {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .trip-empty.small { border: 0; padding: 6px 0; margin: 0; text-align: left; }
+
+    .trip-edit-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 9999;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .trip-edit-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px 18px;
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.25);
+    }
+
+    .trip-edit-title { font-size: 14px; font-weight: 900; color: #0f172a; }
+
+    .trip-edit-body label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #64748b;
+      margin: 11px 0 4px;
+    }
+
+    .trip-edit-body input,
+    .trip-edit-body textarea,
+    .trip-edit-body select {
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #ffffff;
+    }
+
+    .trip-edit-body textarea { min-height: 64px; resize: vertical; line-height: 1.5; }
+
+    .trip-edit-move { display: flex; gap: 6px; margin-top: 12px; }
+
+    .trip-edit-move button {
+      flex: 1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+
+    .trip-edit-foot {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 8px;
+      position: sticky;
+      bottom: 0;
+      background: #ffffff;
+    }
+
+    .trip-edit-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 10px;
+      cursor: pointer;
+    }
+
+    .trip-edit-btn.ghost { color: #475569; background: #f1f5f9; border-color: #e2e8f0; }
+    .trip-edit-btn.primary { color: #ffffff; background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+
     /* --- 학사일정 --- */
     .sch-next {
       display: flex;
@@ -3810,104 +3973,29 @@
     <div class="rd-note">가족 탭을 바꾸면 그 사람 책만 보여요 · 기록은 가족이 같이 봐요</div>
   </div> <!-- /#readingView -->
 
-  <!-- ✈️ 가족 여행 View: 2027 구정 서울 → 평창·울진 → 부산 여행 (정적 정보 · 숙제 아님) -->
+  <!-- ✈️ 가족 여행 View: 일정·체크를 state.trip 에 담아 화면에서 바로 고친다 -->
   <div id="tripView" style="display:none;">
     <div class="info-title">
       <span>✈️ 우리 가족 여행</span>
-      <span class="info-sub-tag">2027 구정</span>
+      <span class="info-sub-tag" id="tripHeroTag">2027 구정</span>
     </div>
 
-    <div class="trip-hero">
-      <div class="trip-hero-top">
-        <div>
-          <h2>우리 가족 구정 여행</h2>
-          <p>구정 연휴에 서울 외갓집 → 평창·울진 들러 2/12(금) 부산 귀가<br>서울 올라가는 날은 미정 · 평창·울진은 2/10~12 후보</p>
-        </div>
-        <span class="trip-count" id="tripCountdown">일정 조율 중</span>
-      </div>
-      <div class="trip-pills">
-        <span class="trip-pill"><b>1단계</b> 서울 외갓집 · 출발일 미정</span>
-        <span class="trip-pill"><b>2/10~12</b> 평창·울진 (후보)</span>
-        <span class="trip-pill"><b>2/12</b> 부산 귀가</span>
-      </div>
-    </div>
-
-    <div class="section-title" style="margin-top: 4px;">📌 여행 일정</div>
-    <div class="section-hint">구정 연휴에 서울로 올라가 평창·울진을 들러 부산으로 돌아오는 코스예요 · 출발일만 정하면 됩니다</div>
-
-    <div class="trip-day">
-      <div class="trip-day-h">
-        <span class="trip-dnum">6<small>~9</small></span>
-        <div>
-          <div class="trip-day-t">1단계 · 서울 외갓집 <span class="tag-mini gray">출발일 미정</span></div>
-          <div class="trip-day-s">구정 연휴 2월 6일(토)~9일(화) 중 하루 출발</div>
-        </div>
-      </div>
-      <div class="trip-ev"><span class="trip-ev-t">출발</span><span><b>부산 → 서울</b><span class="tag-mini plan">KTX 4명</span><br>구정 연휴 중 날을 정하면 바로 예매 · 설 연휴라 표가 빨리 팔려요</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">2~3일</span><span><b>외갓집에서 구정</b><br>인사·세배 · 가족 모여 식사 — 아이들 여벌옷과 세뱃돈 봉투 챙기기</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">틈틈이</span><span>서울 나들이는 그날 컨디션 보고 · 짐은 평창 갈 것과 나눠 두기</span></div>
-      <div class="trip-maybe-line">📌 올라가는 날이 정해지면 KTX와 평창 숙소를 그날 기준으로 바로 예약하면 돼요</div>
-    </div>
-
-    <div class="trip-day">
-      <div class="trip-day-h">
-        <span class="trip-dnum">10<small>수</small></span>
-        <div>
-          <div class="trip-day-t">2단계 · 서울 → 평창 <span class="tag-mini plan">후보</span></div>
-          <div class="trip-day-s">2월 10일 수요일 · 스키하고 하루</div>
-        </div>
-      </div>
-      <div class="trip-ev"><span class="trip-ev-t">오전</span><span><b>서울역 → 평창·진부</b><span class="tag-mini plan">약 2시간 30분</span><br>KTX 강릉선 · 역에서 리조트 셔틀이나 차로 이동</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">숙소</span><span><b>한화리조트 평창</b><span class="tag-mini gray">후보</span><br>스위트 15~17만 원대 · 회원권 적용 · 휘닉스파크 바로 옆</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>스키 · 눈썰매</b><br>초보는 알펜시아가 한적 · 강습은 휘닉스파크 · 설질은 모나 용평 — 하루면 한 곳만</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">저녁</span><span>리조트에서 저녁 · 다음 날 울진으로 가니 일찍 자기</span></div>
-    </div>
-
-    <div class="trip-day">
-      <div class="trip-day-h">
-        <span class="trip-dnum">11<small>목</small></span>
-        <div>
-          <div class="trip-day-t">평창 → 울진 · 바다</div>
-          <div class="trip-day-s">2월 11일 목요일 · 국립해양과학관 + 덕구온천</div>
-        </div>
-      </div>
-      <div class="trip-ev"><span class="trip-ev-t">오전</span><span><b>평창 → 울진</b><span class="tag-mini plan">약 2시간</span><br>09:30 개관에 맞춰 출발하면 오전 관람이 넉넉해요</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">10:00</span><span><b>국립해양과학관</b><span class="tag-mini">무료</span><br>09:30~17:30 · <b>해중전망대는 16:30 마감</b> · 월 휴관이라 목요일은 문제없어요</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">점심</span><span>과학관 근처에서 — 겨울 바다라 바람 막는 실내 위주로</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>이동 · 덕구온천 1박</b><br>연중무휴 · 온천에 들어가기 전에 아이들 물놀이복·수건 챙기기</span></div>
-    </div>
-
-    <div class="trip-day">
-      <div class="trip-day-h">
-        <span class="trip-dnum">12<small>금</small></span>
-        <div>
-          <div class="trip-day-t">울진 → 부산 귀가</div>
-          <div class="trip-day-s">2월 12일 금요일</div>
-        </div>
-      </div>
-      <div class="trip-ev"><span class="trip-ev-t">오전</span><span>온천에서 느긋하게 아침 · 체크아웃 전 짐 정리</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">낮</span><span><b>울진 → 부산</b><span class="tag-mini plan">약 3시간 30분</span><br>중간에 한 번 쉬어 가기 · 아이들 간식 미리 챙기기</span></div>
-      <div class="trip-ev"><span class="trip-ev-t">저녁</span><span>부산 도착 · 여행 마무리 — 빨래 돌리고 다음 주 준비</span></div>
-    </div>
-
-    <div class="section-title" style="margin-top: 20px;">✅ 여행 체크리스트</div>
-    <div class="section-hint">체크는 이 기기에만 저장돼요 · 숙제 달성률·토스 적립과는 따로예요</div>
-
-    <div class="trip-check-card">
-      <div class="trip-check-head">📌 사전 확인 · 예약 <span class="trip-check-cnt" id="tripCntPrep">0/0</span></div>
-      <div class="trip-bar"><i id="tripBarPrep"></i></div>
-      <div id="tripChkPrep"></div>
-    </div>
-
-    <div class="trip-check-card">
-      <div class="trip-check-head">🧳 준비물 <span class="trip-check-cnt" id="tripCntGear">0/0</span></div>
-      <div class="trip-bar"><i id="tripBarGear"></i></div>
-      <div id="tripChkGear"></div>
-    </div>
+    <div id="tripRoot"></div>
 
     <div class="info-note">여행 정보는 바뀔 수 있어요 · 숙소·이동편은 예약 전에 한 번 더 확인해요</div>
-  </div> <!-- /#tripView -->
 
+    <!-- 여행 일정 고치기 시트 (날짜 카드 · 세부 일정 · 체크 항목) -->
+    <div class="trip-edit-mask" id="tripEditMask" style="display:none;" onclick="if(event.target===this)tripCloseEditor()">
+      <div class="trip-edit-sheet">
+        <div class="trip-edit-title" id="tripEditTitle">고치기</div>
+        <div class="trip-edit-body" id="tripEditBody"></div>
+        <div class="trip-edit-foot">
+          <button class="trip-edit-btn ghost" onclick="tripCloseEditor()">취소</button>
+          <button class="trip-edit-btn primary" onclick="tripSaveEditor()">저장</button>
+        </div>
+      </div>
+    </div>
+  </div> <!-- /#tripView -->
   <!-- 🏫 학사일정 View: 우리 학교 학사일정 타임라인 (정적 정보 · 숙제 아님) -->
   <div id="schoolView" style="display:none;">
     <div class="info-title">
@@ -5579,7 +5667,7 @@
     }
 
     async function fetchFromCloud() {
-      let rolled = false, renamed = false, dueFilled = false, plantsNeedSync = false, shoppingNeedSync = false, readingNeedSync = false, readingTodoNeedSync = false, weeklyNeedSync = false;
+      let rolled = false, renamed = false, dueFilled = false, plantsNeedSync = false, shoppingNeedSync = false, readingNeedSync = false, readingTodoNeedSync = false, weeklyNeedSync = false, tripNeedSync = false;
       let cloudEmpty = false;   // 클라우드 문서가 비어 있으면 이 기기 기록으로 덮어쓰지 않는다
       try {
         const remote = await cloudFetchState();
@@ -5611,6 +5699,9 @@
               s.history = getDefaultHistory();
               plantsNeedSync = true;
             }
+            // 여행 일정: 원격에 trip 이 있으면 그걸 따르고(이 기기에서 더 최근에 고쳤으면 이 기기 것),
+            // 없으면 이 기기 일정을 올려 채운다. 위에서 이미 맞춘 다른 필드는 손대지 않는다.
+            tripNeedSync = mergeTrip(remote);
           }
         } else {
           cloudEmpty = true;
@@ -5626,7 +5717,7 @@
       updateTodayHistory();
       localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
       render();
-      if (!cloudEmpty && (rolled || renamed || dueFilled || plantsNeedSync || shoppingNeedSync || readingNeedSync || readingTodoNeedSync || weeklyNeedSync)) syncToCloud();
+      if (!cloudEmpty && (rolled || renamed || dueFilled || plantsNeedSync || shoppingNeedSync || readingNeedSync || readingTodoNeedSync || weeklyNeedSync || tripNeedSync)) syncToCloud();
     }
 
     function commit(next, sync = true) {
@@ -7027,49 +7118,27 @@
       renderEarnPreview();
     }
 
-    // ===== ✈️ 우리 가족 여행 · 🏫 학사일정 (정적 정보 탭 — Firestore state와 무관) =====
-    // 두 탭의 내용은 코드 안의 고정 데이터다. Firestore `state` 문서(숙제·성취표·식물·쇼핑·독서)는
-    // 읽지도 쓰지도 않으므로 문서 크기·기존 스키마에 영향이 없다.
-    // 여행 체크 상태만 이 기기의 localStorage에 따로 둔다 (다른 기기와 동기화하지 않음).
-    const TRIP_CHK_KEY = 'fh_trip_chk_v2';
-
-    const TRIP_CHECKS = [
-      {
-        id: 'prep',
-        title: '📌 사전 확인 · 예약',
-        cntEl: 'tripCntPrep',
-        barEl: 'tripBarPrep',
-        listEl: 'tripChkPrep',
-        items: [
-          { k: 'pdepart', title: '서울 올라가는 날 정하기', sub: '구정 연휴 2/6~9 중 · 정해지면 KTX부터', due: '출발일 미정' },
-          { k: 'pktxgo', title: '부산→서울 KTX 4명 예매', sub: '설 연휴라 1월 중순 오픈 날 바로', due: '1월 중순' },
-          { k: 'ptrain', title: '2/10 서울→평창 KTX 확인', sub: '강릉선 · 리조트 셔틀 시간 함께', due: '후보' },
-          { k: 'photel', title: '한화리조트 평창 예약', sub: '스위트 15~17만 원대 · 무료취소 기한 확인', due: '후보' },
-          { k: 'pski', title: '평창 스키·눈썰매 예약', sub: '알펜시아 · 휘닉스파크 · 모나 용평 중 한 곳', due: '후보' },
-          { k: 'pmuseum', title: '국립해양과학관 2/11 관람', sub: '무료 · 해중전망대 16:30 마감 · 월 휴관', due: '2/11' },
-          { k: 'ponsen', title: '덕구온천 숙소 예약', sub: '연중무휴 · 가족탕·객실 타입 확인', due: '후보' },
-          { k: 'pback', title: '2/12 울진→부산 이동편', sub: '버스·렌터카 중 선택 · 약 3시간 30분', due: '후보' },
-          { k: 'pout', title: '외갓집 구정 준비', sub: '인사 · 세뱃돈 봉투 · 아이들 여벌옷', due: '구정 전' },
-          { k: 'pacademy', title: '학원·레슨 휴강 조율', sub: '여행 기간 중 · 첼로 · 토피아 · 수영', due: '조율' }
-        ]
-      },
-      {
-        id: 'gear',
-        title: '🧳 준비물',
-        cntEl: 'tripCntGear',
-        barEl: 'tripBarGear',
-        listEl: 'tripChkGear',
-        items: [
-          { k: 'gski', title: '스키복 · 방한장갑 · 고글 · 넥워머', sub: '아이들 둘 사이즈 확인' },
-          { k: 'gclothes', title: '아이들 여벌옷 · 내복', sub: '서울 나흘 + 평창·울진 이틀' },
-          { k: 'gswim', title: '온천 물놀이복 · 수건 · 슬리퍼', sub: '덕구온천용' },
-          { k: 'gmeds', title: '상비약 · 멀미약', sub: 'KTX·차 이동이 긴 일정' },
-          { k: 'gsnack', title: 'KTX 간식 · 보조배터리', sub: '부산→서울 이동 대비' },
-          { k: 'gid', title: '신분증', sub: 'KTX 탑승 · 숙소 체크인' },
-          { k: 'gshoes', title: '방수 겨울 신발', sub: '울진 바다 바람 · 눈길' }
-        ]
-      }
+    // ===== ✈️ 우리 가족 여행 (state.trip — 가족이 같이 보고 같이 고치는 일정) =====
+    // 예전에는 화면에 박아 둔 고정 정보였고 체크만 이 기기에만 저장했다.
+    // 지금은 일정·체크를 모두 Firestore `state.trip` 하나에 담아 다른 기기와 같이 쓰고,
+    // 화면에서 날짜 카드 · 세부 일정 · 체크 항목을 바로 추가·수정·삭제한다.
+    // ⚠️ state.trip 이 없는 구버전 문서를 읽어도 tasks(mj·bc)·plants·shopping·books(readingLogs·readingTodo)·
+    //    history·deposits 는 절대 건드리지 않는다. trip 만 채워 넣는다.
+    const TRIP_CHK_KEY = 'fh_trip_chk_v2';   // 구버전 페이지와 맞춰 두는 체크 거울(이 기기)
+    const TRIP_BADGE_KINDS = [
+      { key: '', label: '없음' },
+      { key: 'gray', label: '회색 · 미정' },
+      { key: 'plan', label: '보라 · 후보' },
+      { key: 'warn', label: '노랑 · 주의' }
     ];
+
+    function tripId(prefix) {
+      return (prefix || 't') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function tripStr(v) { return String(v == null ? '' : v); }
+
+    function isYmd(v) { return /^\d{4}-\d{1,2}-\d{1,2}$/.test(tripStr(v)); }
 
     // 오늘(KST)에서 dateStr 까지 남은 날 수
     function kstDaysUntil(dateStr) {
@@ -7080,7 +7149,95 @@
       return Math.round((b - a) / 86400000);
     }
 
-    function readTripChecks() {
+    // 처음 들어 있는 기본 일정 — 지금까지 여행 탭에 보이던 구정 서울 → 평창·울진 → 부산 코스 그대로
+    function defaultTrip() {
+      return {
+        v: 1,
+        rev: Date.now(),
+        tag: '2027 구정',
+        title: '우리 가족 구정 여행',
+        subtitle: '구정 연휴에 서울 외갓집 → 평창·울진 들러 2/12(금) 부산 귀가\n서울 올라가는 날은 미정 · 평창·울진은 2/10~12 후보',
+        days: [
+          {
+            id: 'd1', date: '', dnum: '6~9', label: '1단계 · 서울 외갓집',
+            sub: '구정 연휴 2월 6일(토)~9일(화) 중 하루 출발',
+            badge: '출발일 미정', badgeKind: 'gray',
+            note: '📌 올라가는 날이 정해지면 KTX와 평창 숙소를 그날 기준으로 바로 예약하면 돼요',
+            events: [
+              { id: 'd1e1', time: '출발', title: '부산 → 서울', tag: 'KTX 4명', tagKind: 'plan', memo: '구정 연휴 중 날을 정하면 바로 예매 · 설 연휴라 표가 빨리 팔려요' },
+              { id: 'd1e2', time: '2~3일', title: '외갓집에서 구정', tag: '', tagKind: '', memo: '인사·세배 · 가족 모여 식사 — 아이들 여벌옷과 세뱃돈 봉투 챙기기' },
+              { id: 'd1e3', time: '틈틈이', title: '', tag: '', tagKind: '', memo: '서울 나들이는 그날 컨디션 보고 · 짐은 평창 갈 것과 나눠 두기' }
+            ]
+          },
+          {
+            id: 'd2', date: '2027-02-10', dnum: '10', label: '2단계 · 서울 → 평창',
+            sub: '2월 10일 수요일 · 스키하고 하루',
+            badge: '후보', badgeKind: 'plan', note: '',
+            events: [
+              { id: 'd2e1', time: '오전', title: '서울역 → 평창·진부', tag: '약 2시간 30분', tagKind: 'plan', memo: 'KTX 강릉선 · 역에서 리조트 셔틀이나 차로 이동' },
+              { id: 'd2e2', time: '숙소', title: '한화리조트 평창', tag: '후보', tagKind: 'gray', memo: '스위트 15~17만 원대 · 회원권 적용 · 휘닉스파크 바로 옆' },
+              { id: 'd2e3', time: '오후', title: '스키 · 눈썰매', tag: '', tagKind: '', memo: '초보는 알펜시아가 한적 · 강습은 휘닉스파크 · 설질은 모나 용평 — 하루면 한 곳만' },
+              { id: 'd2e4', time: '저녁', title: '', tag: '', tagKind: '', memo: '리조트에서 저녁 · 다음 날 울진으로 가니 일찍 자기' }
+            ]
+          },
+          {
+            id: 'd3', date: '2027-02-11', dnum: '11', label: '평창 → 울진 · 바다',
+            sub: '2월 11일 목요일 · 국립해양과학관 + 덕구온천',
+            badge: '', badgeKind: '', note: '',
+            events: [
+              { id: 'd3e1', time: '오전', title: '평창 → 울진', tag: '약 2시간', tagKind: 'plan', memo: '09:30 개관에 맞춰 출발하면 오전 관람이 넉넉해요' },
+              { id: 'd3e2', time: '10:00', title: '국립해양과학관', tag: '무료', tagKind: '', memo: '09:30~17:30 · 해중전망대는 16:30 마감 · 월 휴관이라 목요일은 문제없어요' },
+              { id: 'd3e3', time: '점심', title: '', tag: '', tagKind: '', memo: '과학관 근처에서 — 겨울 바다라 바람 막는 실내 위주로' },
+              { id: 'd3e4', time: '오후', title: '이동 · 덕구온천 1박', tag: '', tagKind: '', memo: '연중무휴 · 온천에 들어가기 전에 아이들 물놀이복·수건 챙기기' }
+            ]
+          },
+          {
+            id: 'd4', date: '2027-02-12', dnum: '12', label: '울진 → 부산 귀가',
+            sub: '2월 12일 금요일',
+            badge: '', badgeKind: '', note: '',
+            events: [
+              { id: 'd4e1', time: '오전', title: '', tag: '', tagKind: '', memo: '온천에서 느긋하게 아침 · 체크아웃 전 짐 정리' },
+              { id: 'd4e2', time: '낮', title: '울진 → 부산', tag: '약 3시간 30분', tagKind: 'plan', memo: '중간에 한 번 쉬어 가기 · 아이들 간식 미리 챙기기' },
+              { id: 'd4e3', time: '저녁', title: '', tag: '', tagKind: '', memo: '부산 도착 · 여행 마무리 — 빨래 돌리고 다음 주 준비' }
+            ]
+          }
+        ],
+        checks: [
+          {
+            id: 'prep',
+            title: '📌 사전 확인 · 예약',
+            items: [
+              { id: 'pdepart', title: '서울 올라가는 날 정하기', sub: '구정 연휴 2/6~9 중 · 정해지면 KTX부터', due: '출발일 미정', done: false },
+              { id: 'pktxgo', title: '부산→서울 KTX 4명 예매', sub: '설 연휴라 1월 중순 오픈 날 바로', due: '1월 중순', done: false },
+              { id: 'ptrain', title: '2/10 서울→평창 KTX 확인', sub: '강릉선 · 리조트 셔틀 시간 함께', due: '후보', done: false },
+              { id: 'photel', title: '한화리조트 평창 예약', sub: '스위트 15~17만 원대 · 무료취소 기한 확인', due: '후보', done: false },
+              { id: 'pski', title: '평창 스키·눈썰매 예약', sub: '알펜시아 · 휘닉스파크 · 모나 용평 중 한 곳', due: '후보', done: false },
+              { id: 'pmuseum', title: '국립해양과학관 2/11 관람', sub: '무료 · 해중전망대 16:30 마감 · 월 휴관', due: '2/11', done: false },
+              { id: 'ponsen', title: '덕구온천 숙소 예약', sub: '연중무휴 · 가족탕·객실 타입 확인', due: '후보', done: false },
+              { id: 'pback', title: '2/12 울진→부산 이동편', sub: '버스·렌터카 중 선택 · 약 3시간 30분', due: '후보', done: false },
+              { id: 'pout', title: '외갓집 구정 준비', sub: '인사 · 세뱃돈 봉투 · 아이들 여벌옷', due: '구정 전', done: false },
+              { id: 'pacademy', title: '학원·레슨 휴강 조율', sub: '여행 기간 중 · 첼로 · 토피아 · 수영', due: '조율', done: false }
+            ]
+          },
+          {
+            id: 'gear',
+            title: '🧳 준비물',
+            items: [
+              { id: 'gski', title: '스키복 · 방한장갑 · 고글 · 넥워머', sub: '아이들 둘 사이즈 확인', due: '', done: false },
+              { id: 'gclothes', title: '아이들 여벌옷 · 내복', sub: '서울 나흘 + 평창·울진 이틀', due: '', done: false },
+              { id: 'gswim', title: '온천 물놀이복 · 수건 · 슬리퍼', sub: '덕구온천용', due: '', done: false },
+              { id: 'gmeds', title: '상비약 · 멀미약', sub: 'KTX·차 이동이 긴 일정', due: '', done: false },
+              { id: 'gsnack', title: 'KTX 간식 · 보조배터리', sub: '부산→서울 이동 대비', due: '', done: false },
+              { id: 'gid', title: '신분증', sub: 'KTX 탑승 · 숙소 체크인', due: '', done: false },
+              { id: 'gshoes', title: '방수 겨울 신발', sub: '울진 바다 바람 · 눈길', due: '', done: false }
+            ]
+          }
+        ]
+      };
+    }
+
+    // 구버전 페이지가 읽는 localStorage 체크를 지금 상태에 맞춰 계속 적어 둔다
+    function readTripCheckStorage() {
       try {
         const raw = localStorage.getItem(TRIP_CHK_KEY);
         const v = raw ? JSON.parse(raw) : {};
@@ -7088,57 +7245,432 @@
       } catch (e) { return {}; }
     }
 
-    function writeTripChecks(v) {
-      try { localStorage.setItem(TRIP_CHK_KEY, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 동작 */ }
+    function writeTripCheckStorage() {
+      try {
+        const v = {};
+        ((s && s.trip && s.trip.checks) || []).forEach(g => (g.items || []).forEach(it => { if (it.done) v[it.id] = 1; }));
+        localStorage.setItem(TRIP_CHK_KEY, JSON.stringify(v));
+      } catch (e) { /* 저장 못 해도 화면은 동작 */ }
     }
 
-    function setTripCheck(key, checked) {
-      const v = readTripChecks();
-      if (checked) v[key] = 1; else delete v[key];
-      writeTripChecks(v);
-      TRIP_CHECKS.forEach(group => {
-        if (group.items.some(it => it.k === key)) paintTripProgress(group);
+    // 모양이 어긋난 값이 들어와도 화면이 깨지지 않게 최소한만 정리한다
+    function normalizeTrip(t) {
+      if (!t || typeof t !== 'object') return null;
+      if (!Array.isArray(t.days)) t.days = [];
+      if (!Array.isArray(t.checks)) t.checks = [];
+      t.days.forEach((d, i) => {
+        if (!d || typeof d !== 'object') { t.days[i] = { id: tripId('d'), dnum: '', label: '', events: [] }; return; }
+        if (!d.id) d.id = tripId('d');
+        if (!Array.isArray(d.events)) d.events = [];
+        d.events = d.events.filter(ev => ev && typeof ev === 'object');
+        d.events.forEach(ev => { if (!ev.id) ev.id = tripId('e'); });
       });
-    }
-
-    function paintTripProgress(group) {
-      const saved = readTripChecks();
-      const done = group.items.filter(it => saved[it.k]).length;
-      const total = group.items.length;
-      const cnt = document.getElementById(group.cntEl);
-      if (cnt) cnt.textContent = done + '/' + total;
-      const bar = document.getElementById(group.barEl);
-      if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
-    }
-
-    function renderTripChecks() {
-      const saved = readTripChecks();
-      TRIP_CHECKS.forEach(group => {
-        const list = document.getElementById(group.listEl);
-        if (!list) return;
-        list.innerHTML = group.items.map(it => `
-          <label class="trip-chk">
-            <input type="checkbox" onchange="setTripCheck('${it.k}', this.checked)"${saved[it.k] ? ' checked' : ''}>
-            <span class="trip-box"></span>
-            <span class="trip-chk-txt">${it.title}${it.sub ? `<span class="trip-chk-sub">${it.sub}</span>` : ''}</span>
-            ${it.due ? `<span class="trip-due">${it.due}</span>` : ''}
-          </label>`).join('');
-        paintTripProgress(group);
+      t.checks.forEach((g, gi) => {
+        if (!g || typeof g !== 'object') { t.checks[gi] = { id: tripId('g'), title: '체크리스트', items: [] }; return; }
+        if (!g.id) g.id = tripId('g');
+        if (!g.title) g.title = '체크리스트';
+        if (!Array.isArray(g.items)) g.items = [];
+        g.items = g.items.filter(it => it && typeof it === 'object');
+        g.items.forEach(it => { if (!it.id) it.id = tripId('c'); it.done = !!it.done; });
       });
+      if (typeof t.rev !== 'number') t.rev = 0;
+      return t;
+    }
+
+    // state.trip 이 없을 때만 기본 일정을 채운다 (다른 필드는 절대 손대지 않는다)
+    function ensureTrip(st) {
+      if (!st) return false;
+      if (st.trip && typeof st.trip === 'object' && Array.isArray(st.trip.days)) {
+        normalizeTrip(st.trip);
+        return false;
+      }
+      const fresh = defaultTrip();
+      const old = readTripCheckStorage();   // 예전에 이 기기에서 체크해 둔 항목은 살린다
+      fresh.checks.forEach(g => (g.items || []).forEach(it => { if (old[it.id]) it.done = true; }));
+      st.trip = fresh;
+      return true;
+    }
+
+    function findTripDay(dayId) {
+      return ((s.trip && s.trip.days) || []).find(d => d && d.id === dayId) || null;
+    }
+
+    function findTripGroup(groupId) {
+      return ((s.trip && s.trip.checks) || []).find(g => g && g.id === groupId) || null;
+    }
+
+    function tripBadgeHtml(badge, kind) {
+      if (!badge) return '';
+      const k = TRIP_BADGE_KINDS.some(b => b.key === kind) ? kind : '';
+      return ' <span class="tag-mini ' + escapeHtml(k) + '">' + escapeHtml(badge) + '</span>';
+    }
+
+    function tripText(v) {
+      const t = tripStr(v);
+      return t ? escapeHtml(t).replace(/\n/g, '<br>') : '';
+    }
+
+    let tripRenderedSig = '';
+
+    function renderTrip() {
+      const root = document.getElementById('tripRoot');
+      if (!root) return;
+      const t = (s && s.trip && Array.isArray(s.trip.days)) ? s.trip : defaultTrip();
+      const tagEl = document.getElementById('tripHeroTag');
+      if (tagEl) tagEl.textContent = t.tag || '여행';
+
+      let html = '';
+
+      // 1) 상단 요약 (제목·기간은 ✏️ 로 바로 고친다 · 알약은 일정 카드에서 자동으로 만든다)
+      html += '<div class="trip-hero">'
+        + '<div class="trip-hero-top"><div>'
+        + '<h2>' + escapeHtml(tripStr(t.title) || '우리 가족 여행') + '</h2>'
+        + '<p>' + tripText(t.subtitle) + '</p>'
+        + '</div><span class="trip-count" id="tripCountdown">일정 조율 중</span></div>';
+      const pills = (t.days || []).map(d =>
+        '<span class="trip-pill"><b>' + escapeHtml(tripStr(d.dnum)) + '</b> ' + escapeHtml(tripStr(d.label))
+        + (d.badge ? ' · ' + escapeHtml(tripStr(d.badge)) : '') + '</span>').join('');
+      html += '<div class="trip-pills">' + pills + '</div>'
+        + '<div class="trip-hero-edit">'
+        + '<button class="trip-edit-link" onclick="tripOpenHeroEditor()">✏️ 제목·기간 고치기</button>'
+        + '<button class="trip-edit-link" onclick="tripOpenDayEditor(\'\')">＋ 날짜 추가</button>'
+        + '</div></div>';
+
+      // 2) 날짜 카드
+      html += '<div class="section-title" style="margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;">'
+        + '<span>📌 여행 일정</span>'
+        + '<button class="trip-add-btn" onclick="tripOpenDayEditor(\'\')">＋ 날짜 추가</button></div>'
+        + '<div class="section-hint">카드나 항목을 눌러 그 자리에서 고치고 지울 수 있어요 · 바뀐 내용은 가족 모두 같이 저장돼요</div>';
+
+      if (!(t.days || []).length) {
+        html += '<div class="trip-empty">아직 날짜가 없어요 · <b>＋ 날짜 추가</b>로 첫 날을 넣어 보세요</div>';
+      }
+
+      (t.days || []).forEach((d, di) => {
+        const events = Array.isArray(d.events) ? d.events : [];
+        html += '<div class="trip-day">'
+          + '<div class="trip-day-h">'
+          + '<span class="trip-dnum">' + escapeHtml(tripStr(d.dnum) || String(di + 1)) + '</span>'
+          + '<div style="flex:1;min-width:0;">'
+          + '<div class="trip-day-t">' + escapeHtml(tripStr(d.label)) + tripBadgeHtml(d.badge, d.badgeKind) + '</div>'
+          + '<div class="trip-day-s">' + escapeHtml(tripStr(d.sub)) + '</div>'
+          + '</div>'
+          + '<button class="trip-icon-btn" title="이 날짜 고치기" onclick="tripOpenDayEditor(\'' + escapeHtml(d.id) + '\')">✏️</button>'
+          + '<button class="trip-icon-btn danger" title="이 날짜 지우기" onclick="tripDeleteDay(\'' + escapeHtml(d.id) + '\')">🗑</button>'
+          + '</div>';
+
+        events.forEach(ev => {
+          html += '<div class="trip-ev" style="cursor:pointer;" onclick="tripOpenEventEditor(\'' + escapeHtml(d.id) + '\',\'' + escapeHtml(ev.id) + '\')">'
+            + '<span class="trip-ev-t">' + escapeHtml(tripStr(ev.time)) + '</span>'
+            + '<span style="flex:1;min-width:0;">'
+            + (ev.title ? '<b>' + escapeHtml(tripStr(ev.title)) + '</b>' : '')
+            + tripBadgeHtml(ev.tag, ev.tagKind)
+            + (ev.memo ? (ev.title ? '<br>' : '') + tripText(ev.memo) : '')
+            + '</span>'
+            + '<button class="trip-icon-btn danger" title="이 일정 지우기" onclick="event.stopPropagation();tripDeleteEvent(\'' + escapeHtml(d.id) + '\',\'' + escapeHtml(ev.id) + '\')">✕</button>'
+            + '</div>';
+        });
+
+        if (!events.length) html += '<div class="trip-empty small">세부 일정이 없어요 · 아래 ＋ 일정 추가</div>';
+        if (d.note) html += '<div class="trip-maybe-line">' + tripText(d.note) + '</div>';
+        html += '<button class="trip-add-btn small" onclick="tripOpenEventEditor(\'' + escapeHtml(d.id) + '\',\'\')">＋ 일정 추가</button>';
+        html += '</div>';
+      });
+
+      // 3) 체크리스트
+      html += '<div class="section-title" style="margin-top:20px;">✅ 여행 체크리스트</div>'
+        + '<div class="section-hint">체크·항목 이름 모두 가족이 같이 봐요 · 숙제 달성률 · 토스 적립과는 따로예요</div>';
+
+      (t.checks || []).forEach(g => {
+        const items = Array.isArray(g.items) ? g.items : [];
+        const done = items.filter(it => it.done).length;
+        const pct = items.length ? Math.round(done / items.length * 100) : 0;
+        html += '<div class="trip-check-card">'
+          + '<div class="trip-check-head">' + escapeHtml(tripStr(g.title) || '체크리스트')
+          + '<span class="trip-check-cnt">' + done + '/' + items.length + '</span>'
+          + '<button class="trip-icon-btn" style="margin-left:4px;" title="항목 추가" onclick="tripOpenCheckEditor(\'' + escapeHtml(g.id) + '\',\'\')">＋</button>'
+          + '</div>'
+          + '<div class="trip-bar"><i style="width:' + pct + '%"></i></div>';
+
+        items.forEach(it => {
+          html += '<div class="trip-chk-row">'
+            + '<label class="trip-chk" style="flex:1;min-width:0;">'
+            + '<input type="checkbox" onchange="setTripCheck(\'' + escapeHtml(it.id) + '\', this.checked)"' + (it.done ? ' checked' : '') + '>'
+            + '<span class="trip-box"></span>'
+            + '<span class="trip-chk-txt">' + escapeHtml(tripStr(it.title))
+            + (it.sub ? '<span class="trip-chk-sub">' + escapeHtml(tripStr(it.sub)) + '</span>' : '')
+            + '</span>'
+            + (it.due ? '<span class="trip-due">' + escapeHtml(tripStr(it.due)) + '</span>' : '')
+            + '</label>'
+            + '<button class="trip-icon-btn" title="이 항목 고치기" onclick="tripOpenCheckEditor(\'' + escapeHtml(g.id) + '\',\'' + escapeHtml(it.id) + '\')">✏️</button>'
+            + '<button class="trip-icon-btn danger" title="이 항목 지우기" onclick="tripDeleteCheck(\'' + escapeHtml(g.id) + '\',\'' + escapeHtml(it.id) + '\')">✕</button>'
+            + '</div>';
+        });
+
+        if (!items.length) html += '<div class="trip-empty small">항목이 없어요 · ＋ 로 추가해 보세요</div>';
+        html += '</div>';
+      });
+
+      // 내용이 같으면 다시 그리지 않는다 (15초 자동 동기화 때 누르는 탭이 씹히지 않게)
+      if (html !== tripRenderedSig) {
+        root.innerHTML = html;
+        tripRenderedSig = html;
+      }
+      paintTripCountdown();
     }
 
     function paintTripCountdown() {
       const el = document.getElementById('tripCountdown');
       if (!el) return;
+      const days = (s && s.trip && Array.isArray(s.trip.days)) ? s.trip.days : [];
+      const first = days[0];
+      // 첫 날 날짜가 아직 안 정해졌으면(서울 올라가는 날 미정) 조율 중으로 둔다
+      if (!first || !isYmd(first.date)) { el.textContent = '일정 조율 중'; return; }
+      const dated = days.filter(d => d && isYmd(d.date)).map(d => d.date).sort();
       const today = kstTodayStr();
-      // 서울 올라가는 날은 아직 미정 — 구정 연휴 시작(2/6)과 귀가일(2/12)만 기준으로 둔다
-      const start = '2027-02-06', end = '2027-02-12';
+      const start = dated[0], end = dated[dated.length - 1];
       if (today > end) el.textContent = '다녀왔어요 🎉';
-      else if (today >= start) el.textContent = '구정 연휴';
-      else el.textContent = '일정 조율 중';
+      else if (today >= start) el.textContent = '여행 중';
+      else {
+        const n = kstDaysUntil(start);
+        el.textContent = n === 1 ? '내일 출발' : 'D-' + n;
+      }
     }
 
-    // --- 학사일정: 시간순 타임라인 (s=시작일, e=끝일, kind=배지 종류) ---
+    // ----- 체크 토글 -----
+    function setTripCheck(itemId, checked) {
+      if (!s.trip) return;
+      let hit = false;
+      (s.trip.checks || []).forEach(g => (g.items || []).forEach(it => {
+        if (it.id === itemId) { it.done = !!checked; hit = true; }
+      }));
+      if (!hit) return;
+      tripTouch();
+    }
+
+    // ----- 편집 시트 -----
+    let tripEdit = null;
+
+    function tripAttr(v) { return escapeHtml(tripStr(v)); }
+
+    function tripFieldHtml(f) {
+      let out = '<label for="' + f.id + '">' + escapeHtml(f.label) + '</label>';
+      if (f.type === 'textarea') {
+        out += '<textarea id="' + f.id + '" placeholder="' + tripAttr(f.placeholder || '') + '">' + escapeHtml(tripStr(f.value)) + '</textarea>';
+      } else if (f.type === 'select') {
+        out += '<select id="' + f.id + '">'
+          + (f.options || []).map(o => '<option value="' + tripAttr(o.key) + '"' + (tripStr(o.key) === tripStr(f.value) ? ' selected' : '') + '>' + escapeHtml(o.label) + '</option>').join('')
+          + '</select>';
+      } else {
+        out += '<input type="' + (f.type || 'text') + '" id="' + f.id + '" value="' + tripAttr(f.value) + '" placeholder="' + tripAttr(f.placeholder || '') + '">';
+      }
+      return out;
+    }
+
+    function tripShowEditor(title, fields, extraHtml) {
+      document.getElementById('tripEditTitle').textContent = title;
+      document.getElementById('tripEditBody').innerHTML = fields.map(tripFieldHtml).join('') + (extraHtml || '');
+      document.getElementById('tripEditMask').style.display = 'flex';
+    }
+
+    function tripCloseEditor() {
+      tripEdit = null;
+      const mask = document.getElementById('tripEditMask');
+      if (mask) mask.style.display = 'none';
+    }
+
+    function tripVal(id) {
+      const el = document.getElementById(id);
+      return el ? String(el.value || '').trim() : '';
+    }
+
+    function tripOpenHeroEditor() {
+      if (!s.trip) return;
+      tripEdit = { kind: 'hero' };
+      tripShowEditor('여행 제목·기간 고치기', [
+        { id: 'tTitle', label: '여행 제목', type: 'text', value: s.trip.title, placeholder: '우리 가족 구정 여행' },
+        { id: 'tTag', label: '탭 옆 이름표', type: 'text', value: s.trip.tag, placeholder: '2027 구정' },
+        { id: 'tSub', label: '기간·요약 (줄바꿈 가능)', type: 'textarea', value: s.trip.subtitle }
+      ]);
+    }
+
+    function tripOpenDayEditor(dayId) {
+      if (!s.trip) return;
+      const d = dayId ? findTripDay(dayId) : null;
+      tripEdit = { kind: 'day', dayId: dayId || '' };
+      const moveHtml = d
+        ? '<div class="trip-edit-move">'
+          + '<button onclick="tripMoveDay(\'' + tripAttr(d.id) + '\',-1)">▲ 위로</button>'
+          + '<button onclick="tripMoveDay(\'' + tripAttr(d.id) + '\',1)">▼ 아래로</button>'
+          + '</div>'
+        : '';
+      tripShowEditor(d ? '날짜 카드 고치기' : '날짜 추가', [
+        { id: 'tDnum', label: '날짜 표시 (예: 2/8, 6~9)', type: 'text', value: d ? d.dnum : '', placeholder: '2/8' },
+        { id: 'tDate', label: '실제 날짜 (D-day 계산용 · 모르면 비워 두세요)', type: 'date', value: d ? d.date : '' },
+        { id: 'tLabel', label: '제목 (예: 1단계 · 서울 외갓집)', type: 'text', value: d ? d.label : '' },
+        { id: 'tDaySub', label: '부제 (예: 2월 10일 수요일 · 스키하고 하루)', type: 'text', value: d ? d.sub : '' },
+        { id: 'tBadge', label: '배지 글자 (없으면 비워 두세요)', type: 'text', value: d ? d.badge : '', placeholder: '후보 · 확정 · 미정' },
+        { id: 'tBadgeKind', label: '배지 색', type: 'select', value: d ? (d.badgeKind || '') : '', options: TRIP_BADGE_KINDS },
+        { id: 'tNote', label: '메모 (보라색 줄 · 없으면 비워 두세요)', type: 'textarea', value: d ? d.note : '' }
+      ], moveHtml);
+    }
+
+    function tripOpenEventEditor(dayId, evId) {
+      if (!s.trip) return;
+      const d = findTripDay(dayId);
+      if (!d) return;
+      const ev = evId ? ((d.events || []).find(x => x.id === evId) || null) : null;
+      tripEdit = { kind: 'event', dayId: dayId, evId: evId || '' };
+      tripShowEditor((ev ? '일정 고치기' : '일정 추가') + ' · ' + (d.dnum ? d.dnum + ' ' : '') + (d.label || ''), [
+        { id: 'tEvTime', label: '시간대 (예: 오전, 10:00, 점심)', type: 'text', value: ev ? ev.time : '', placeholder: '오전' },
+        { id: 'tEvTitle', label: '제목 (굵게 나와요 · 없어도 됨)', type: 'text', value: ev ? ev.title : '', placeholder: '국립해양과학관' },
+        { id: 'tEvTag', label: '작은 배지 글자 (없으면 비워 두세요)', type: 'text', value: ev ? ev.tag : '', placeholder: '무료 · 약 2시간' },
+        { id: 'tEvTagKind', label: '배지 색', type: 'select', value: ev ? (ev.tagKind || '') : '', options: TRIP_BADGE_KINDS },
+        { id: 'tEvMemo', label: '메모', type: 'textarea', value: ev ? ev.memo : '', placeholder: '준비물 · 예약 조건 · 시간 등을 적어 두세요' }
+      ]);
+    }
+
+    function tripOpenCheckEditor(groupId, itemId) {
+      if (!s.trip) return;
+      const g = findTripGroup(groupId);
+      if (!g) return;
+      const it = itemId ? ((g.items || []).find(x => x.id === itemId) || null) : null;
+      tripEdit = { kind: 'check', groupId: groupId, itemId: itemId || '' };
+      tripShowEditor((it ? '체크 항목 고치기' : '체크 항목 추가') + ' · ' + (g.title || ''), [
+        { id: 'tChkTitle', label: '항목 이름', type: 'text', value: it ? it.title : '', placeholder: 'KTX 표 예매' },
+        { id: 'tChkSub', label: '설명 (작게 나와요 · 없어도 됨)', type: 'text', value: it ? it.sub : '' },
+        { id: 'tChkDue', label: '기한 배지 (없으면 비워 두세요)', type: 'text', value: it ? it.due : '', placeholder: '1월 중순' }
+      ]);
+    }
+
+    // 편집 결과 저장 — 모델만 고치고 commit()이 화면·기기 저장·클라우드 동기화를 한 번에 처리한다
+    function tripSaveEditor() {
+      if (!tripEdit || !s.trip) return;
+      if (tripEdit.kind === 'hero') {
+        s.trip.title = tripVal('tTitle') || '우리 가족 여행';
+        s.trip.tag = tripVal('tTag');
+        s.trip.subtitle = document.getElementById('tSub') ? String(document.getElementById('tSub').value || '').replace(/\s+$/, '') : '';
+      } else if (tripEdit.kind === 'day') {
+        const dnum = tripVal('tDnum');
+        const label = tripVal('tLabel');
+        if (!dnum && !label) { alert('날짜 표시나 제목 중 하나는 넣어 주세요.'); return; }
+        let d = findTripDay(tripEdit.dayId);
+        if (!d) { d = { id: tripId('d'), events: [] }; s.trip.days.push(d); }
+        d.dnum = dnum;
+        d.date = tripVal('tDate');
+        d.label = label;
+        d.sub = tripVal('tDaySub');
+        d.badge = tripVal('tBadge');
+        d.badgeKind = tripVal('tBadgeKind');
+        d.note = document.getElementById('tNote') ? String(document.getElementById('tNote').value || '').replace(/\s+$/, '') : '';
+      } else if (tripEdit.kind === 'event') {
+        const d = findTripDay(tripEdit.dayId);
+        if (!d) { tripCloseEditor(); return; }
+        const payload = {
+          time: tripVal('tEvTime'),
+          title: tripVal('tEvTitle'),
+          tag: tripVal('tEvTag'),
+          tagKind: tripVal('tEvTagKind'),
+          memo: document.getElementById('tEvMemo') ? String(document.getElementById('tEvMemo').value || '').replace(/\s+$/, '') : ''
+        };
+        if (!payload.time && !payload.title && !payload.memo) { alert('시간대·제목·메모 중 하나는 넣어 주세요.'); return; }
+        if (!Array.isArray(d.events)) d.events = [];
+        let ev = tripEdit.evId ? d.events.find(x => x.id === tripEdit.evId) : null;
+        if (!ev) { ev = { id: tripId('e') }; d.events.push(ev); }
+        Object.assign(ev, payload);
+      } else if (tripEdit.kind === 'check') {
+        const g = findTripGroup(tripEdit.groupId);
+        if (!g) { tripCloseEditor(); return; }
+        const title = tripVal('tChkTitle');
+        if (!title) { alert('항목 이름을 넣어 주세요.'); return; }
+        if (!Array.isArray(g.items)) g.items = [];
+        let it = tripEdit.itemId ? g.items.find(x => x.id === tripEdit.itemId) : null;
+        if (!it) { it = { id: tripId('c'), done: false }; g.items.push(it); }
+        it.title = title;
+        it.sub = tripVal('tChkSub');
+        it.due = tripVal('tChkDue');
+      } else {
+        tripCloseEditor();
+        return;
+      }
+      tripTouch();
+    }
+
+    function tripDeleteDay(dayId) {
+      const d = findTripDay(dayId);
+      if (!d) return;
+      const name = [d.dnum, d.label].filter(Boolean).join(' ');
+      const evCount = (d.events || []).length;
+      if (!confirm('이 날짜 카드를 지울까요?\n' + (name || '이름 없는 날짜')
+        + (evCount ? '\n안에 있는 세부 일정 ' + evCount + '개도 함께 지워져요.' : ''))) return;
+      s.trip.days = (s.trip.days || []).filter(x => x.id !== dayId);
+      tripCloseEditor();
+      tripTouch();
+    }
+
+    function tripDeleteEvent(dayId, evId) {
+      const d = findTripDay(dayId);
+      if (!d) return;
+      const ev = (d.events || []).find(x => x.id === evId);
+      if (!ev) return;
+      const name = ev.title || ev.time || ev.memo || '';
+      if (!confirm('이 일정을 지울까요?\n' + (name.length > 60 ? name.slice(0, 60) + '…' : name))) return;
+      d.events = (d.events || []).filter(x => x.id !== evId);
+      tripCloseEditor();
+      tripTouch();
+    }
+
+    function tripDeleteCheck(groupId, itemId) {
+      const g = findTripGroup(groupId);
+      if (!g) return;
+      const it = (g.items || []).find(x => x.id === itemId);
+      if (!it) return;
+      if (!confirm('이 체크 항목을 지울까요?\n' + (it.title || ''))) return;
+      g.items = (g.items || []).filter(x => x.id !== itemId);
+      tripTouch();
+    }
+
+    function tripMoveDay(dayId, dir) {
+      const arr = (s.trip && s.trip.days) || [];
+      const i = arr.findIndex(d => d.id === dayId);
+      const j = i + dir;
+      if (i < 0 || j < 0 || j >= arr.length) return;
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      tripCloseEditor();
+      tripTouch();
+    }
+
+    // 클라우드에서 받은 상태와 여행 일정을 맞춘다 (다른 필드는 fetchFromCloud 가 이미 그대로 반영했다)
+    function mergeTrip(remote) {
+      const rt = remote ? remote.trip : null;
+      if (rt && typeof rt === 'object' && Array.isArray(rt.days)) {
+        normalizeTrip(rt);
+        const lt = s.trip;
+        const lrev = lt ? Number(lt.rev || 0) : 0;
+        const rrev = Number(rt.rev || 0);
+        // 이 기기에서 방금 고친 쪽이 더 최근이면(1.5초 시계 오차까지 허용) 이 기기 것을 올린다
+        if (lt && Array.isArray(lt.days) && lrev > rrev + 1500) return true;
+        s.trip = rt;
+        return false;
+      }
+      // 원격에 trip 이 아직 없음 → 이 기기 일정(기본값 포함)을 올려서 채운다 (한 번만 일어난다)
+      ensureTrip(s);
+      return !!(s.trip && Array.isArray(s.trip.days));
+    }
+
+    // 저장 한 번 = rev 갱신 → 기기 저장 → 클라우드
+    function tripTouch() {
+      if (!s.trip) return;
+      s.trip.rev = Date.now();
+      writeTripCheckStorage();
+      commit(s, true);
+      // 첫 클라우드 읽기 전에 고쳤다면, 읽은 뒤에 한 번 더 올려 준다
+      if (!cloudReady) {
+        window.__fhCloudReady.then(function () { if (cloudDocExists) syncToCloud(); });
+      }
+    }
+
+    // --- 학사일정: 시간순 타임라인    // --- 학사일정: 시간순 타임라인 (s=시작일, e=끝일, kind=배지 종류) ---
     const SCH_KINDS = {
       exam: ['시험', 'sb-exam'],
       event: ['행사', 'sb-event'],
@@ -7252,8 +7784,7 @@
 
     // 두 탭을 화면에 그린다 (열 때·날짜가 바뀔 때)
     function renderInfoTabs() {
-      paintTripCountdown();
-      renderTripChecks();
+      renderTrip();
       renderSchoolCalendar();
     }
 
@@ -7271,6 +7802,9 @@
       }
       if (currentView === 'reading') {
         renderReadingLogs();
+      }
+      if (currentView === 'trip') {
+        renderTrip();
       }
       const isMj = s.activeTab === 'mj';
       const curTasks = s.tasks[s.activeTab];
@@ -7551,6 +8085,11 @@
         alert("브라우저 오른쪽 위 메뉴(점 3개 ⋮)를 누르고 [홈 화면에 추가] 또는 [앱 설치]를 눌러주세요!");
       }
     });
+
+    // 여행 탭: state.trip 이 없으면 기본 일정만 채운다 (mj·bc·plants·쇼핑·독서·history 는 그대로 둔다)
+    if (ensureTrip(s)) {
+      localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
+    }
 
     render();
     refreshTodayState();   // 시작하자마자 오늘 날짜·하루 넘김을 한 번 더 확실히 맞춘다
