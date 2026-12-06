@@ -1416,6 +1416,20 @@
     .toss-sum-box { background: #f1f5f9; border-radius: 12px; padding: 10px 6px; text-align: center; }
     .toss-sum-label { font-size: 10.5px; font-weight: 700; color: #64748b; }
     .toss-sum-val { font-size: 14.5px; font-weight: 800; margin-top: 3px; }
+    .toss-sum-split {
+      margin: -6px 0 14px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #475569;
+    }
+    .toss-dep-row.reading { background: #faf5ff; border-radius: 8px; }
+    .toss-dep-row.reading .toss-dep-memo { color: #7c3aed; }
+    .toss-link-note { font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.5; }
     .toss-form { display: flex; flex-direction: column; gap: 8px; }
     .toss-form-row { display: flex; gap: 8px; }
     .toss-input {
@@ -2263,6 +2277,7 @@
     .rd-dep-btn.off { background: #e2e8f0; color: #94a3b8; }
     .rd-dep-history { border-top: 1px dashed #e2e8f0; margin-top: 8px; padding-top: 4px; }
     .rd-dep-history-title { font-size: 11px; font-weight: 800; color: #94a3b8; margin: 4px 0 2px; }
+    .rd-dep-link { font-size: 10.5px; color: #7c3aed; font-weight: 700; margin-top: 6px; }
 
     .rd-filters {
       display: flex;
@@ -3827,6 +3842,7 @@
     <div class="toss-panel" id="tossPanel" style="display:none;">
       <div class="toss-panel-title" id="tossPanelTitle">💸 토스 입금 내역</div>
       <div class="toss-sum-grid" id="tossSummary"></div>
+      <div class="toss-sum-split" id="tossSumSplit"></div>
 
       <div class="toss-form">
         <div class="toss-form-row">
@@ -3842,6 +3858,7 @@
 
       <div class="toss-list-title">입금 기록</div>
       <div id="tossList"></div>
+      <div class="toss-link-note" id="tossLinkNote" style="display:none;">📚 독서 적립금은 독서기록장의 '입금 완료'와 연결돼 있어요. 어느 쪽에서 지워도 함께 취소돼요.</div>
     </div>
 
     <!-- Daily routine statistics -->
@@ -3952,7 +3969,7 @@
         <span class="rt-head-tag">적립금과 실제 입금을 맞춰요</span>
       </div>
       <div id="rdDepositCards"></div>
-      <div class="rd-note">'입금 완료'를 누르면 그때까지의 미입금 적립금이 오늘 날짜 입금 내역으로 남아요 · 잘못 눌렀으면 내역의 🗑</div>
+      <div class="rd-note">'입금 완료'를 누르면 그때까지의 미입금 적립금이 오늘 날짜로 기록되고, <b>오늘의 기록 · 토스 입금 내역에도 📚 독서 적립금</b>으로 함께 남아요 · 잘못 눌렀으면 내역의 🗑 (양쪽이 같이 취소돼요)</div>
     </div>
 
     <!-- 📖 읽고 있는 책 · 읽을 책 체크리스트 (숙제처럼 체크 · 다 읽으면 다 읽은 책 기록에 자동) -->
@@ -4495,6 +4512,8 @@
     }
 
     // ===== 토스 입금 내역 =====
+    // 독서기록장 입금과 연결된 토스 입금 항목의 메모 (앱을 켜자마자 쓰이므로 맨 위에서 선언한다)
+    const READING_DEP_MEMO = '📚 독서 적립금';
     function ensureDeposits(st) {
       if (!st) return false;
       let changed = false;
@@ -4504,7 +4523,8 @@
     }
 
     // 날짜별 적립액: 기록된 값(earn)이 있으면 그 값, 옛 기록은 100% 달성일 100원으로 계산
-    function getEarnedTotal(child) {
+    // (history의 earn에는 숙제·루틴 적립만 들어간다 — 독서 적립은 아래에서 따로 더한다)
+    function getHomeworkEarnedTotal(child) {
       const h = (s.history && s.history[child]) ? s.history[child] : {};
       const todayStr = getTodayDateStr();
       let sum = 0;
@@ -4514,14 +4534,32 @@
         if (!r) return;
         sum += (typeof r.earn === 'number') ? r.earn : (r.done ? 100 : 0);
       });
-      // 독서 적립은 history의 earn에 들어가지 않으므로, 기록된 전체 독서 적립을 더한다
-      sum += readingEarn(child, 'all');
       return sum;
+    }
+
+    // 총 적립 = 숙제·루틴 적립 + 독서 적립(다 읽은 책). 두 번 더해지지 않게 여기 한 곳에서만 합산한다.
+    function getEarnedTotal(child) {
+      return getHomeworkEarnedTotal(child) + readingEarn(child, 'all');
     }
 
     function getDepositedTotal(child) {
       ensureDeposits(s);
       return s.deposits[child].reduce((a, d) => a + (Number(d.amount) || 0), 0);
+    }
+
+    // 입금 완료액을 숙제·루틴 / 📚 독서로 나눠 본다. 합계는 getDepositedTotal과 똑같다(이중 합산 없음).
+    function getDepositedSplit(child) {
+      ensureDeposits(s);
+      let reading = 0, homework = 0;
+      s.deposits[child].forEach(d => {
+        const n = Number(d.amount) || 0;
+        if (d && d.source === 'reading') reading += n; else homework += n;
+      });
+      return { reading: reading, homework: homework, total: reading + homework };
+    }
+
+    function sortDeposits(list) {
+      list.sort((a, b) => (String(a.date) < String(b.date) ? 1 : String(a.date) > String(b.date) ? -1 : 0));
     }
 
     let tossPanelOpen = false;
@@ -4551,7 +4589,7 @@
       if (!(amount > 0) || amount > 10000000) { alert('입금 금액을 올바르게 입력해 주세요.'); return; }
       ensureDeposits(s);
       s.deposits[child].push({ id: 'dep-' + Date.now(), date: date, amount: amount, memo: memo });
-      s.deposits[child].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      sortDeposits(s.deposits[child]);
       document.getElementById('depAmount').value = '';
       document.getElementById('depMemo').value = '';
       commit(s, true);
@@ -4562,8 +4600,18 @@
       const child = s.activeTab || 'mj';
       const d = s.deposits[child].find(x => x.id === id);
       if (!d) return;
-      if (!confirm(`${d.date} ${Number(d.amount).toLocaleString()}원 입금 기록을 삭제할까요?`)) return;
+      const isReadingLink = d.source === 'reading' && !!d.refId;
+      const msg = isReadingLink
+        ? `${d.date} ${Number(d.amount).toLocaleString()}원 '📚 독서 적립금' 입금 기록을 삭제할까요?\n\n독서기록장의 입금 기록도 함께 취소되고, 그 금액은 다시 미입금으로 돌아가요.`
+        : `${d.date} ${Number(d.amount).toLocaleString()}원 입금 기록을 삭제할까요?`;
+      if (!confirm(msg)) return;
       s.deposits[child] = s.deposits[child].filter(x => x.id !== id);
+      if (isReadingLink) {
+        // 독서기록장 쪽 입금 기록도 같이 정리한다 (어느 쪽에서 지워도 양쪽 합계가 어긋나지 않게)
+        markDeleted(d.refId);
+        ensureReadingDeposits(s);
+        s.readingDeposits[child] = s.readingDeposits[child].filter(x => x.id !== d.refId);
+      }
       commit(s, true);
     }
 
@@ -4573,10 +4621,16 @@
       const earned = getEarnedTotal(child);
       const deposited = getDepositedTotal(child);
       const pending = earned - deposited;
+      const homeworkEarn = getHomeworkEarnedTotal(child);
+      const readingEarned = readingEarn(child, 'all');
+      const depSplit = getDepositedSplit(child);
       const fmt = n => n.toLocaleString() + '원';
 
       const line = document.getElementById('tossLedgerLine');
-      if (line) line.textContent = `입금 완료 ${fmt(deposited)} · ${pending >= 0 ? '입금 대기' : '더 입금함'} ${fmt(Math.abs(pending))}`;
+      if (line) {
+        line.innerHTML = `총 적립 ${fmt(earned)} <span style="font-weight:600;opacity:.85;">(숙제 ${fmt(homeworkEarn)} · 📚 독서 ${fmt(readingEarned)})</span>`
+          + `<br>입금 완료 ${fmt(deposited)} · ${pending >= 0 ? '입금 대기' : '더 입금함'} ${fmt(Math.abs(pending))}`;
+      }
 
       const title = document.getElementById('tossPanelTitle');
       if (title) title.textContent = `💸 ${child === 'mj' ? 'MJ' : 'BC'} 토스 입금 내역`;
@@ -4589,17 +4643,26 @@
           <div class="toss-sum-box"><div class="toss-sum-label">${pending >= 0 ? '입금 대기' : '초과 입금'}</div><div class="toss-sum-val" style="color:${pending > 0 ? '#d97706' : '#2563eb'};">${fmt(Math.abs(pending))}</div></div>`;
       }
 
+      // 숙제·루틴 적립 + 📚 독서 적립 = 총 적립, 입금 완료도 숙제·루틴과 독서로 나눠 보여 준다
+      const split = document.getElementById('tossSumSplit');
+      if (split) {
+        split.innerHTML = `🏠 숙제·루틴 적립 ${fmt(homeworkEarn)} + 📚 독서 적립 ${fmt(readingEarned)} = <b>${fmt(earned)}</b>`
+          + `<br>입금 완료 ${fmt(deposited)} (숙제·루틴 ${fmt(depSplit.homework)} · 📚 독서 ${fmt(depSplit.reading)})`;
+      }
+
       const list = document.getElementById('tossList');
+      const items = s.deposits[child];
       if (list) {
-        const items = s.deposits[child];
         list.innerHTML = items.length ? items.map(d => `
-          <div class="toss-dep-row">
-            <span class="toss-dep-date">${escapeHtml(d.date.slice(5).replace('-', '/'))}</span>
+          <div class="toss-dep-row${d.source === 'reading' ? ' reading' : ''}">
+            <span class="toss-dep-date">${escapeHtml(String(d.date).slice(5).replace('-', '/'))}</span>
             <span class="toss-dep-amt">+${Number(d.amount).toLocaleString()}원</span>
             <span class="toss-dep-memo">${escapeHtml(d.memo || '')}</span>
             <button class="toss-dep-del" onclick="deleteDeposit('${d.id}')" aria-label="삭제">🗑</button>
           </div>`).join('') : '<div class="toss-empty">아직 입금 기록이 없어요.</div>';
       }
+      const linkNote = document.getElementById('tossLinkNote');
+      if (linkNote) linkNote.style.display = items.some(d => d && d.source === 'reading') ? 'block' : 'none';
     }
     function renderTossPanel() { renderTossLedger(); }
 
@@ -5047,6 +5110,10 @@
       localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
     }
     if (ensureReadingDeposits(s)) {
+      localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
+    }
+    // 예전에 기록한 독서 입금도 토스 입금 내역과 연결해 둔다 (처음 한 번만 실제로 바뀐다)
+    if (ensureReadingDepositLinks(s)) {
       localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
     }
 
@@ -5734,6 +5801,8 @@
             readingTodoNeedSync = mergeReadingTodo(s, remote);
             // 독서 적립금 입금 내역 병합 (같은 규칙 · 이 기기에서 방금 입금한 건 살린다)
             readingDepNeedSync = mergeReadingDeposits(s, remote);
+            // 독서 입금 ↔ 토스 입금 내역 연동을 다시 맞춘다 (빠졌거나 남은 연동 항목을 바로잡는다)
+            if (ensureReadingDepositLinks(s)) readingDepNeedSync = true;
             // lastDate는 뒤로 가지 않게: 이미 오늘로 넘어간 기기 기록을 어제 값으로 되돌리지 않는다
             if (remote.lastDate && String(remote.lastDate) >= String(s.lastDate || '')) s.lastDate = remote.lastDate;
             if (remote.history) {
@@ -6600,6 +6669,48 @@
       return changed;
     }
 
+    // ===== 🔗 독서 입금 ↔ 토스 입금 내역(state.deposits) 연동 =====
+    // 독서기록장의 입금 기록 하나마다 토스 입금 내역에 같은 금액의 '📚 독서 적립금' 항목을
+    // 딱 하나 둔다(source:'reading', refId: 독서 입금 id). 어느 쪽에서 지워도 반대쪽도 함께 정리한다.
+    // 연동 항목은 독서 입금 기록에서 다시 만들 수 있으므로, 클라우드 사본과 잠깐 엇갈려도 스스로 맞춰진다.
+    function readingDepLinkId(refId) {
+      return 'dep-rd-' + String(refId || '').replace(/^dep-rd-/, '').replace(/^rdep-/, '');
+    }
+
+    function ensureReadingDepositLinks(st) {
+      if (!st) return false;
+      let changed = ensureDeposits(st);
+      if (ensureReadingDeposits(st)) changed = true;
+      ['mj', 'bc'].forEach(c => {
+        const reading = st.readingDeposits[c] || [];
+        const byRef = {};
+        reading.forEach(d => { byRef[d.id] = d; });
+        reading.forEach(d => {
+          const list = st.deposits[c];
+          const amount = Number(d.amount) || 0;
+          let linked = list.find(x => x && x.source === 'reading' && x.refId === d.id)
+            || list.find(x => x && String(x.id) === readingDepLinkId(d.id));
+          if (!linked) {
+            list.push({ id: readingDepLinkId(d.id), source: 'reading', refId: d.id, date: d.date, amount: amount, memo: READING_DEP_MEMO });
+            changed = true;
+          } else if (linked.source !== 'reading' || linked.refId !== d.id
+            || linked.date !== d.date || Number(linked.amount) !== amount || linked.memo !== READING_DEP_MEMO) {
+            linked.source = 'reading';
+            linked.refId = d.id;
+            linked.date = d.date;
+            linked.amount = amount;
+            linked.memo = READING_DEP_MEMO;
+            changed = true;
+          }
+        });
+        // 독서 입금 기록이 없어진 연동 항목은 남기지 않는다 (유령 항목·이중 차감 방지)
+        const kept = st.deposits[c].filter(x => !(x && x.source === 'reading' && !(x.refId && byRef[x.refId])));
+        if (kept.length !== st.deposits[c].length) { st.deposits[c] = kept; changed = true; }
+        sortDeposits(st.deposits[c]);
+      });
+      return changed;
+    }
+
     function readingDepositedTotal(child) {
       ensureReadingDeposits(s);
       return (s.readingDeposits[child] || []).reduce((a, d) => a + (Number(d.amount) || 0), 0);
@@ -6619,11 +6730,16 @@
         alert(`${who} 독서 적립금 중 입금할 금액이 없어요.\n(총 적립 ${earned.toLocaleString()}원 · 입금 완료 ${deposited.toLocaleString()}원)`);
         return;
       }
-      if (!confirm(`${who} 독서 적립금 ${pending.toLocaleString()}원을 입금 완료로 기록할까요?\n\n오늘(${getTodayDateStr()}) 날짜로 입금 내역에 남아요.`)) return;
+      if (!confirm(`${who} 독서 적립금 ${pending.toLocaleString()}원을 입금 완료로 기록할까요?\n\n오늘(${getTodayDateStr()}) 날짜로 입금 내역에 남고,\n오늘의 기록 · 토스 입금 내역에도 📚 독서 적립금으로 함께 표시돼요.`)) return;
       const id = 'rdep-' + Date.now();
       markAdded('rdep', id);
-      s.readingDeposits[child].push({ id: id, date: getTodayDateStr(), amount: pending, memo: '독서 적립금' });
+      const today = getTodayDateStr();
+      s.readingDeposits[child].push({ id: id, date: today, amount: pending, memo: '독서 적립금' });
       s.readingDeposits[child].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      // 오늘의 기록(토스 적립) 월별 입금 내역에도 같은 건을 연동해 넣는다 — 입금 완료액과 남은 대기액이 양쪽에서 같아진다
+      ensureDeposits(s);
+      s.deposits[child].push({ id: readingDepLinkId(id), source: 'reading', refId: id, date: today, amount: pending, memo: READING_DEP_MEMO });
+      sortDeposits(s.deposits[child]);
       commit(s, true);
       if (typeof triggerParticles === 'function') triggerParticles();
     }
@@ -6633,9 +6749,13 @@
       const d = (s.readingDeposits[child] || []).find(x => x.id === id);
       if (!d) return;
       const who = child === 'mj' ? '💜 MJ' : '💙 BC';
-      if (!confirm(`${who} ${d.date} ${Number(d.amount).toLocaleString()}원 입금 기록을 취소할까요?\n(취소하면 그 금액은 다시 미입금으로 돌아가요)`)) return;
+      if (!confirm(`${who} ${d.date} ${Number(d.amount).toLocaleString()}원 입금 기록을 취소할까요?\n(취소하면 그 금액은 다시 미입금으로 돌아가고,\n오늘의 기록 · 토스 입금 내역의 📚 독서 적립금도 함께 지워져요)`)) return;
       markDeleted(id);
       s.readingDeposits[child] = s.readingDeposits[child].filter(x => x.id !== id);
+      // 토스 입금 내역의 연동 항목도 같이 정리한다 (한쪽만 지워져 합계가 어긋나지 않게)
+      ensureDeposits(s);
+      s.deposits[child].filter(x => x && x.source === 'reading' && x.refId === id).forEach(x => markDeleted(x.id));
+      s.deposits[child] = s.deposits[child].filter(x => !(x && x.source === 'reading' && x.refId === id));
       commit(s, true);
     }
 
@@ -6672,6 +6792,7 @@
               <div class="rd-dep-history-title">입금 내역</div>
               ${rows}
             </div>
+            <div class="rd-dep-link">오늘의 기록 · 토스 입금 내역에도 📚 독서 적립금으로 함께 보여요</div>
           </div>`;
       }).join('');
     }
