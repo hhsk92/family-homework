@@ -7142,6 +7142,25 @@
 
     function isYmd(v) { return /^\d{4}-\d{1,2}-\d{1,2}$/.test(tripStr(v)); }
 
+    function tripPad2(v) { return ('0' + String(Number(v))).slice(-2); }
+
+    // 실제 날짜 입력을 'YYYY-MM-DD'로 맞춘다. 못 읽는 값이면 null.
+    // 2027-02-09 · 2027.2.9 · 2027/2/9 · 2/9(연도는 일정에서 가져옴) 모두 받는다.
+    function parseTripDate(raw) {
+      let v = String(raw || '').trim().replace(/[.\/]/g, '-').replace(/\s+/g, '');
+      if (!v) return '';
+      let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) return m[1] + '-' + tripPad2(m[2]) + '-' + tripPad2(m[3]);
+      m = v.match(/^(\d{1,2})-(\d{1,2})$/);
+      if (m) return tripYear() + '-' + tripPad2(m[1]) + '-' + tripPad2(m[2]);
+      return null;
+    }
+
+    function tripYear() {
+      const d = ((s && s.trip && s.trip.days) || []).find(x => x && isYmd(x.date));
+      return d ? String(d.date).slice(0, 4) : '2027';
+    }
+
     // 날짜 오름차순 정렬 — 날짜가 있는 카드는 앞에서 날짜 순서대로, 날짜가 없는 카드는 뒤에 붙는다
     function tripSortedDays(days) {
       const arr = (days || []).map((d, i) => ({ d: d, i: i }));
@@ -7793,9 +7812,9 @@
       const moveHtml = '<div class="trip-edit-note">📅 날짜를 넣으면 날짜 순서대로 저절로 정렬돼요. 날짜가 없는 카드는 맨 아래로 가요.</div>';
       tripShowEditor(d ? '날짜 카드 고치기' : '날짜 추가', [
         { id: 'tDnum', label: '날짜 표시 (예: 2/8, 6~9)', type: 'text', value: d ? d.dnum : '', placeholder: '2/8' },
-        { id: 'tDate', label: '실제 날짜 (D-day 계산용 · 모르면 비워 두세요)', type: 'date', value: d ? d.date : '' },
-        { id: 'tLabel', label: '제목 (예: 1단계 · 서울 외갓집)', type: 'text', value: d ? d.label : '' },
-        { id: 'tDaySub', label: '부제 (예: 2월 10일 수요일 · 스키하고 하루)', type: 'text', value: d ? d.sub : '' },
+        { id: 'tDate', label: '실제 날짜 (예: 2027-02-09 · 모르면 비워 두세요)', type: 'text', value: d ? d.date : '', placeholder: '2027-02-09' },
+        { id: 'tLabel', label: '제목 (예: 방배동 · 개포동)', type: 'text', value: d ? d.label : '' },
+        { id: 'tDaySub', label: '부제 (예: 2월 6일 토요일)', type: 'text', value: d ? d.sub : '' },
         { id: 'tBadge', label: '배지 글자 (없으면 비워 두세요)', type: 'text', value: d ? d.badge : '', placeholder: '후보 · 확정 · 미정' },
         { id: 'tBadgeKind', label: '배지 색', type: 'select', value: d ? (d.badgeKind || '') : '', options: TRIP_BADGE_KINDS },
         { id: 'tNote', label: '메모 (보라색 줄 · 없으면 비워 두세요)', type: 'textarea', value: d ? d.note : '' }
@@ -7843,8 +7862,10 @@
         if (!dnum && !label) { alert('날짜 표시나 제목 중 하나는 넣어 주세요.'); return; }
         let d = findTripDay(tripEdit.dayId);
         if (!d) { d = { id: tripId('d'), events: [] }; s.trip.days.push(d); }
+        const parsedDate = parseTripDate(tripVal('tDate'));
+        if (parsedDate === null) { alert('날짜는 2027-02-09 처럼 넣어 주세요.\n(비워 두면 날짜 없는 카드로 맨 아래에 놓여요)'); return; }
         d.dnum = dnum;
-        d.date = tripVal('tDate');
+        d.date = parsedDate;
         d.label = label;
         d.sub = tripVal('tDaySub');
         d.badge = tripVal('tBadge');
