@@ -7152,53 +7152,73 @@
     // 처음 들어 있는 기본 일정 — 지금까지 여행 탭에 보이던 구정 서울 → 평창·울진 → 부산 코스 그대로
     function defaultTrip() {
       return {
-        v: 1,
+        v: 2,
         rev: Date.now(),
         tag: '2027 구정',
         title: '우리 가족 구정 여행',
-        subtitle: '구정 연휴에 서울 외갓집 → 평창·울진 들러 2/12(금) 부산 귀가\n서울 올라가는 날은 미정 · 평창·울진은 2/10~12 후보',
+        subtitle: '2/5(금) 종업식 후 부산 → 서울 · 방배동 → 2/7 개포동 → 2/9(화) 오전 평창\n평창·울진과 부산 귀가 날짜는 아직 미정 — 정해지면 카드에서 바로 고치면 돼요',
         days: [
           {
-            id: 'd1', date: '', dnum: '6~9', label: '1단계 · 서울 외갓집',
-            sub: '구정 연휴 2월 6일(토)~9일(화) 중 하루 출발',
-            badge: '출발일 미정', badgeKind: 'gray',
-            note: '📌 올라가는 날이 정해지면 KTX와 평창 숙소를 그날 기준으로 바로 예약하면 돼요',
+            id: 'd1', date: '2027-02-05', dnum: '2/5', label: '부산 → 서울',
+            sub: '2월 5일 금요일 · 종업식 후 출발',
+            badge: '확정', badgeKind: '', note: '📌 차몰고',
             events: [
-              { id: 'd1e1', time: '출발', title: '부산 → 서울', tag: 'KTX 4명', tagKind: 'plan', memo: '구정 연휴 중 날을 정하면 바로 예매 · 설 연휴라 표가 빨리 팔려요' },
-              { id: 'd1e2', time: '2~3일', title: '외갓집에서 구정', tag: '', tagKind: '', memo: '인사·세배 · 가족 모여 식사 — 아이들 여벌옷과 세뱃돈 봉투 챙기기' },
-              { id: 'd1e3', time: '틈틈이', title: '', tag: '', tagKind: '', memo: '서울 나들이는 그날 컨디션 보고 · 짐은 평창 갈 것과 나눠 두기' }
+              { id: 'd1e1', time: '출발', title: '부산 → 서울', tag: '종업식 후', tagKind: '', memo: '아이들 종업식 끝나는 시간 보고 출발 · KTX면 표 미리 예매' },
+              { id: 'd1e2', time: '저녁', title: '방배동 도착', tag: '', tagKind: '', memo: '짐 풀고 첫날은 가볍게 · 평창 갈 짐은 따로 나눠 두기' }
             ]
           },
           {
-            id: 'd2', date: '2027-02-10', dnum: '10', label: '2단계 · 서울 → 평창',
-            sub: '2월 10일 수요일 · 스키하고 하루',
+            id: 'd2', date: '2027-02-06', dnum: '2/6', label: '방배동',
+            sub: '2월 6일 토요일 · 구정 연휴',
+            badge: '', badgeKind: '', note: '',
+            events: [
+              { id: 'd2e1', time: '하루', title: '방배동에서 구정', tag: '', tagKind: '', memo: '인사·세배 · 가족 모여 식사 — 세뱃돈 봉투와 아이들 여벌옷 챙기기' }
+            ]
+          },
+          {
+            id: 'd3', date: '2027-02-07', dnum: '2/7', label: '방배동 → 개포동',
+            sub: '2월 7일 일요일 · 오전 방배동, 오후 개포동',
+            badge: '', badgeKind: '', note: '',
+            events: [
+              { id: 'd3e1', time: '오전', title: '방배동', tag: '', tagKind: '', memo: '오전까지 방배동에서 지내기' },
+              { id: 'd3e2', time: '오후', title: '개포동으로 이동', tag: '', tagKind: '', memo: '짐은 평창 갈 것과 나눠 두기' }
+            ]
+          },
+          {
+            id: 'd4', date: '2027-02-08', dnum: '2/8', label: '개포동',
+            sub: '2월 8일 월요일 · 구정 연휴',
+            badge: '', badgeKind: '', note: '',
+            events: [
+              { id: 'd4e1', time: '하루', title: '개포동에서 하루', tag: '', tagKind: '', memo: '내일 평창 갈 짐 미리 싸 두기 — 스키복·방한장갑·넥워머' }
+            ]
+          },
+          {
+            id: 'd5', date: '2027-02-09', dnum: '2/9', label: '개포동 → 평창',
+            sub: '2월 9일 화요일 · 오전 출발',
+            badge: '숙소 후보', badgeKind: 'plan', note: '',
+            events: [
+              { id: 'd5e1', time: '오전', title: '개포동 → 평창', tag: '약 2시간 30분', tagKind: 'plan', memo: '오전 출발해서 점심 전에 도착하게 · KTX 강릉선이나 차로' },
+              { id: 'd5e2', time: '숙소', title: '한화리조트 평창', tag: '후보', tagKind: 'gray', memo: '스위트 15~17만 원대 · 회원권 적용 · 무료취소 기한 확인' },
+              { id: 'd5e3', time: '오후', title: '스키 · 눈썰매', tag: '', tagKind: '', memo: '초보는 알펜시아가 한적 · 강습은 휘닉스파크 · 연휴라 예약 먼저' }
+            ]
+          },
+          {
+            id: 'd6', date: '', dnum: '미정', label: '평창 → 울진 · 덕구온천',
+            sub: '날짜가 정해지면 이 카드에서 고쳐 주세요',
             badge: '후보', badgeKind: 'plan', note: '',
             events: [
-              { id: 'd2e1', time: '오전', title: '서울역 → 평창·진부', tag: '약 2시간 30분', tagKind: 'plan', memo: 'KTX 강릉선 · 역에서 리조트 셔틀이나 차로 이동' },
-              { id: 'd2e2', time: '숙소', title: '한화리조트 평창', tag: '후보', tagKind: 'gray', memo: '스위트 15~17만 원대 · 회원권 적용 · 휘닉스파크 바로 옆' },
-              { id: 'd2e3', time: '오후', title: '스키 · 눈썰매', tag: '', tagKind: '', memo: '초보는 알펜시아가 한적 · 강습은 휘닉스파크 · 설질은 모나 용평 — 하루면 한 곳만' },
-              { id: 'd2e4', time: '저녁', title: '', tag: '', tagKind: '', memo: '리조트에서 저녁 · 다음 날 울진으로 가니 일찍 자기' }
+              { id: 'd6e1', time: '오전', title: '평창 → 울진', tag: '약 2시간', tagKind: 'plan', memo: '09:30 개관에 맞춰 출발하면 오전 관람이 넉넉해요' },
+              { id: 'd6e2', time: '10:00', title: '국립해양과학관', tag: '무료', tagKind: '', memo: '09:30~17:30 · 해중전망대는 16:30 마감 · 월 휴관' },
+              { id: 'd6e3', time: '오후', title: '덕구온천 1박', tag: '', tagKind: '', memo: '연중무휴 · 아이들 물놀이복·수건 챙기기' }
             ]
           },
           {
-            id: 'd3', date: '2027-02-11', dnum: '11', label: '평창 → 울진 · 바다',
-            sub: '2월 11일 목요일 · 국립해양과학관 + 덕구온천',
-            badge: '', badgeKind: '', note: '',
+            id: 'd7', date: '', dnum: '미정', label: '울진 → 부산 귀가',
+            sub: '날짜가 정해지면 이 카드에서 고쳐 주세요',
+            badge: '후보', badgeKind: 'plan', note: '',
             events: [
-              { id: 'd3e1', time: '오전', title: '평창 → 울진', tag: '약 2시간', tagKind: 'plan', memo: '09:30 개관에 맞춰 출발하면 오전 관람이 넉넉해요' },
-              { id: 'd3e2', time: '10:00', title: '국립해양과학관', tag: '무료', tagKind: '', memo: '09:30~17:30 · 해중전망대는 16:30 마감 · 월 휴관이라 목요일은 문제없어요' },
-              { id: 'd3e3', time: '점심', title: '', tag: '', tagKind: '', memo: '과학관 근처에서 — 겨울 바다라 바람 막는 실내 위주로' },
-              { id: 'd3e4', time: '오후', title: '이동 · 덕구온천 1박', tag: '', tagKind: '', memo: '연중무휴 · 온천에 들어가기 전에 아이들 물놀이복·수건 챙기기' }
-            ]
-          },
-          {
-            id: 'd4', date: '2027-02-12', dnum: '12', label: '울진 → 부산 귀가',
-            sub: '2월 12일 금요일',
-            badge: '', badgeKind: '', note: '',
-            events: [
-              { id: 'd4e1', time: '오전', title: '', tag: '', tagKind: '', memo: '온천에서 느긋하게 아침 · 체크아웃 전 짐 정리' },
-              { id: 'd4e2', time: '낮', title: '울진 → 부산', tag: '약 3시간 30분', tagKind: 'plan', memo: '중간에 한 번 쉬어 가기 · 아이들 간식 미리 챙기기' },
-              { id: 'd4e3', time: '저녁', title: '', tag: '', tagKind: '', memo: '부산 도착 · 여행 마무리 — 빨래 돌리고 다음 주 준비' }
+              { id: 'd7e1', time: '낮', title: '울진 → 부산', tag: '약 3시간 30분', tagKind: 'plan', memo: '중간에 한 번 쉬어 가기 · 아이들 간식 미리 챙기기' },
+              { id: 'd7e2', time: '저녁', title: '부산 도착', tag: '', tagKind: '', memo: '여행 마무리 — 빨래 돌리고 다음 주 준비' }
             ]
           }
         ],
@@ -7207,15 +7227,16 @@
             id: 'prep',
             title: '📌 사전 확인 · 예약',
             items: [
-              { id: 'pdepart', title: '서울 올라가는 날 정하기', sub: '구정 연휴 2/6~9 중 · 정해지면 KTX부터', due: '출발일 미정', done: false },
-              { id: 'pktxgo', title: '부산→서울 KTX 4명 예매', sub: '설 연휴라 1월 중순 오픈 날 바로', due: '1월 중순', done: false },
-              { id: 'ptrain', title: '2/10 서울→평창 KTX 확인', sub: '강릉선 · 리조트 셔틀 시간 함께', due: '후보', done: false },
+              { id: 'pdepart', title: '2/5 부산→서울 표·차편 정하기', sub: '종업식 끝나는 시간 보고 · KTX면 바로 예매', due: '2/5', done: false },
+              { id: 'pseoul', title: '방배동·개포동 일정 조율', sub: '2/6~8 · 개포동은 2/7 오후에 이동', due: '미정', done: false },
+              { id: 'ptrain', title: '2/9 개포동→평창 이동편', sub: '오전 출발 · KTX 강릉선이나 차로', due: '2/9', done: false },
               { id: 'photel', title: '한화리조트 평창 예약', sub: '스위트 15~17만 원대 · 무료취소 기한 확인', due: '후보', done: false },
               { id: 'pski', title: '평창 스키·눈썰매 예약', sub: '알펜시아 · 휘닉스파크 · 모나 용평 중 한 곳', due: '후보', done: false },
-              { id: 'pmuseum', title: '국립해양과학관 2/11 관람', sub: '무료 · 해중전망대 16:30 마감 · 월 휴관', due: '2/11', done: false },
+              { id: 'ypyeongchang', title: '평창·울진 날짜 정하기', sub: '2/9 이후 며칠 · 숙소·이동편이 같이 정해져요', due: '미정', done: false },
+              { id: 'pmuseum', title: '국립해양과학관 관람 확인', sub: '무료 · 해중전망대 16:30 마감 · 월 휴관', due: '후보', done: false },
               { id: 'ponsen', title: '덕구온천 숙소 예약', sub: '연중무휴 · 가족탕·객실 타입 확인', due: '후보', done: false },
-              { id: 'pback', title: '2/12 울진→부산 이동편', sub: '버스·렌터카 중 선택 · 약 3시간 30분', due: '후보', done: false },
-              { id: 'pout', title: '외갓집 구정 준비', sub: '인사 · 세뱃돈 봉투 · 아이들 여벌옷', due: '구정 전', done: false },
+              { id: 'pback', title: '울진→부산 귀가편', sub: '버스·렌터카 중 선택 · 약 3시간 30분', due: '미정', done: false },
+              { id: 'pout', title: '구정 인사·세뱃돈 준비', sub: '세뱃돈 봉투 · 아이들 여벌옷', due: '2/6 전', done: false },
               { id: 'pacademy', title: '학원·레슨 휴강 조율', sub: '여행 기간 중 · 첼로 · 토피아 · 수영', due: '조율', done: false }
             ]
           },
@@ -7224,7 +7245,7 @@
             title: '🧳 준비물',
             items: [
               { id: 'gski', title: '스키복 · 방한장갑 · 고글 · 넥워머', sub: '아이들 둘 사이즈 확인', due: '', done: false },
-              { id: 'gclothes', title: '아이들 여벌옷 · 내복', sub: '서울 나흘 + 평창·울진 이틀', due: '', done: false },
+              { id: 'gclothes', title: '아이들 여벌옷 · 내복', sub: '서울 2/5~9 + 평창·울진', due: '', done: false },
               { id: 'gswim', title: '온천 물놀이복 · 수건 · 슬리퍼', sub: '덕구온천용', due: '', done: false },
               { id: 'gmeds', title: '상비약 · 멀미약', sub: 'KTX·차 이동이 긴 일정', due: '', done: false },
               { id: 'gsnack', title: 'KTX 간식 · 보조배터리', sub: '부산→서울 이동 대비', due: '', done: false },
@@ -7429,7 +7450,8 @@
       const dated = days.filter(d => d && isYmd(d.date)).map(d => d.date).sort();
       const today = kstTodayStr();
       const start = dated[0], end = dated[dated.length - 1];
-      if (today > end) el.textContent = '다녀왔어요 🎉';
+      const allDated = days.every(d => d && isYmd(d.date));
+      if (today > end) el.textContent = allDated ? '다녀왔어요 🎉' : '여행 중';
       else if (today >= start) el.textContent = '여행 중';
       else {
         const n = kstDaysUntil(start);
