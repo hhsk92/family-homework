@@ -2241,6 +2241,29 @@
       margin: 0 2px 10px;
     }
 
+    /* 💰 독서 적립금 입금 확인 카드 */
+    .rd-dep-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 11px 12px 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .rd-dep-card.mj { border-color: #ddd6fe; }
+    .rd-dep-card.bc { border-color: #bfdbfe; }
+    .rd-dep-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .rd-dep-who { font-size: 12.5px; font-weight: 800; color: #475569; }
+    .rd-dep-card.mj .rd-dep-who { color: #6d28d9; }
+    .rd-dep-card.bc .rd-dep-who { color: #1d4ed8; }
+    .rd-dep-btn {
+      border: none; border-radius: 10px; padding: 7px 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      background: #10b981; color: #ffffff;
+    }
+    .rd-dep-btn.off { background: #e2e8f0; color: #94a3b8; }
+    .rd-dep-history { border-top: 1px dashed #e2e8f0; margin-top: 8px; padding-top: 4px; }
+    .rd-dep-history-title { font-size: 11px; font-weight: 800; color: #94a3b8; margin: 4px 0 2px; }
+
     .rd-filters {
       display: flex;
       gap: 5px;
@@ -3922,6 +3945,16 @@
     </div>
     <div class="rd-earn-note">아이 책은 다 읽으면 토스 적립에 자동으로 쌓여요 · 그리스 로마 신화 +300원 · 그 외 모든 책 +500원</div>
 
+    <!-- 💰 독서 적립금 입금 확인: 총 적립 / 입금 완료 / 미입금 · 입금 내역(취소 가능) -->
+    <div class="rt-section" style="margin-top: 4px;">
+      <div class="rt-head">
+        <span class="rt-head-title">💰 독서 적립금 입금 확인</span>
+        <span class="rt-head-tag">적립금과 실제 입금을 맞춰요</span>
+      </div>
+      <div id="rdDepositCards"></div>
+      <div class="rd-note">'입금 완료'를 누르면 그때까지의 미입금 적립금이 오늘 날짜 입금 내역으로 남아요 · 잘못 눌렀으면 내역의 🗑</div>
+    </div>
+
     <!-- 📖 읽고 있는 책 · 읽을 책 체크리스트 (숙제처럼 체크 · 다 읽으면 다 읽은 책 기록에 자동) -->
     <div class="rt-section">
       <div class="rt-head">
@@ -4386,7 +4419,7 @@
       if (diff > 0) return `D-${diff} 마무리`;
       if (diff === 0) return 'D-DAY 마무리';
       if (getDueDiff(task) === 0) return '오늘 제출!';
-      return `D+${-diff}`;
+      return `D+${-diff} 지남`;
     }
 
     // 오늘 밤까지 끝내야 하는 항목: 마무리 목표일이 오늘이거나 이미 지난 경우
@@ -5013,6 +5046,9 @@
     if (ensureReadingTodo(s)) {
       localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
     }
+    if (ensureReadingDeposits(s)) {
+      localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
+    }
 
     goThisMonthInit();
     function goThisMonthInit() {
@@ -5569,10 +5605,13 @@
       return dt.getDay() === wd;
     }
 
-    // 제출일(due)이 오늘(KST)보다 지난 숙제 — '📝 오늘의 기록' 목록에서만 숨긴다.
+    // 제출일(due)이 오늘(KST)보다 지난 숙제 중 '이미 완료한 것'만 '📝 오늘의 기록' 목록에서 숨긴다.
+    // 마감이 지났어도 아직 못 한 숙제(!done)는 계속 보여 줘서 바로 체크할 수 있게 하고(마감 지남 배지),
+    // 완료한 지난 숙제만 빠지므로 달성률 모수와 화면 목록이 서로 맞는다.
     // 데이터·history는 그대로 두므로 📅 한 달 성취표의 과거 기록·달성률은 전과 똑같이 보인다.
     function isPastDueTask(task) {
       if (!task || task.section === 'routine') return false;
+      if (!task.done) return false;
       const due = parseDueYmd(task);
       if (!due) return false;
       return makeDateStr(due.y, due.m, due.d) < getTodayDateStr();
@@ -5669,7 +5708,7 @@
     }
 
     async function fetchFromCloud() {
-      let rolled = false, renamed = false, dueFilled = false, plantsNeedSync = false, shoppingNeedSync = false, readingNeedSync = false, readingTodoNeedSync = false, weeklyNeedSync = false, tripNeedSync = false;
+      let rolled = false, renamed = false, dueFilled = false, plantsNeedSync = false, shoppingNeedSync = false, readingNeedSync = false, readingTodoNeedSync = false, readingDepNeedSync = false, weeklyNeedSync = false, tripNeedSync = false;
       let cloudEmpty = false;   // 클라우드 문서가 비어 있으면 이 기기 기록으로 덮어쓰지 않는다
       try {
         const remote = await cloudFetchState();
@@ -5693,6 +5732,8 @@
             readingNeedSync = mergeReadingLogs(s, remote);
             // 읽고 있는 책·읽을 책 체크리스트 병합 (같은 규칙)
             readingTodoNeedSync = mergeReadingTodo(s, remote);
+            // 독서 적립금 입금 내역 병합 (같은 규칙 · 이 기기에서 방금 입금한 건 살린다)
+            readingDepNeedSync = mergeReadingDeposits(s, remote);
             // lastDate는 뒤로 가지 않게: 이미 오늘로 넘어간 기기 기록을 어제 값으로 되돌리지 않는다
             if (remote.lastDate && String(remote.lastDate) >= String(s.lastDate || '')) s.lastDate = remote.lastDate;
             if (remote.history) {
@@ -5719,7 +5760,7 @@
       updateTodayHistory();
       localStorage.setItem('family_integrated_homework_state', JSON.stringify(s));
       render();
-      if (!cloudEmpty && (rolled || renamed || dueFilled || plantsNeedSync || shoppingNeedSync || readingNeedSync || readingTodoNeedSync || weeklyNeedSync || tripNeedSync)) syncToCloud();
+      if (!cloudEmpty && (rolled || renamed || dueFilled || plantsNeedSync || shoppingNeedSync || readingNeedSync || readingTodoNeedSync || readingDepNeedSync || weeklyNeedSync || tripNeedSync)) syncToCloud();
     }
 
     function commit(next, sync = true) {
@@ -6515,6 +6556,126 @@
       }, 0);
     }
 
+    // ===== 💰 독서 적립금 입금 내역 (state.readingDeposits: { mj: [], bc: [] }) =====
+    // 토스 입금(state.deposits: 완료일 100원·보너스)과는 별개로, 다 읽은 책 적립금을 실제로 넣었는지 따로 기록한다.
+    function readingDepClean(list) {
+      const out = [];
+      (Array.isArray(list) ? list : []).forEach((it, i) => {
+        if (!it || typeof it !== 'object') return;
+        const amount = Math.round(Number(it.amount) || 0);
+        if (!(amount > 0) || amount > 10000000) return;
+        const d = String(it.date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        const rawId = String(it.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
+        out.push({
+          id: rawId || ('rdep-' + i + '-' + amount),
+          date: d ? d[1] + '-' + d[2] + '-' + d[3] : getTodayDateStr(),
+          amount: amount,
+          memo: String(it.memo || '').slice(0, 60)
+        });
+      });
+      return out;
+    }
+
+    function ensureReadingDeposits(st) {
+      if (!st) return false;
+      const before = st.readingDeposits ? JSON.stringify(st.readingDeposits) : null;
+      if (!st.readingDeposits || typeof st.readingDeposits !== 'object') st.readingDeposits = { mj: [], bc: [] };
+      ['mj', 'bc'].forEach(c => { st.readingDeposits[c] = readingDepClean(st.readingDeposits[c]); });
+      return before !== JSON.stringify(st.readingDeposits);
+    }
+
+    function mergeReadingDeposits(st, remote) {
+      const hasRemote = !!(remote && remote.readingDeposits && typeof remote.readingDeposits === 'object');
+      let changed = ensureReadingDeposits(st);
+      ['mj', 'bc'].forEach(c => {
+        const before = JSON.stringify(st.readingDeposits[c]);
+        const pulled = readingDepClean(hasRemote ? (remote.readingDeposits[c] || []) : []).filter(notDeleted);
+        const local = readingDepClean(st.readingDeposits[c]);
+        const ids = {};
+        pulled.forEach(it => { ids[it.id] = true; clearPendingAdd('rdep', it.id); });
+        const extra = hasRemote ? local.filter(it => !ids[it.id] && isPendingAdd('rdep', it.id)) : local;
+        st.readingDeposits[c] = readingDepClean(pulled.concat(extra));
+        if (JSON.stringify(st.readingDeposits[c]) !== before) changed = true;
+      });
+      return changed;
+    }
+
+    function readingDepositedTotal(child) {
+      ensureReadingDeposits(s);
+      return (s.readingDeposits[child] || []).reduce((a, d) => a + (Number(d.amount) || 0), 0);
+    }
+
+    function readingPendingAmount(child) {
+      return readingEarn(child, 'all') - readingDepositedTotal(child);
+    }
+
+    function depositReading(child) {
+      ensureReadingDeposits(s);
+      const earned = readingEarn(child, 'all');
+      const deposited = readingDepositedTotal(child);
+      const pending = earned - deposited;
+      const who = child === 'mj' ? '💜 MJ' : '💙 BC';
+      if (!(pending > 0)) {
+        alert(`${who} 독서 적립금 중 입금할 금액이 없어요.\n(총 적립 ${earned.toLocaleString()}원 · 입금 완료 ${deposited.toLocaleString()}원)`);
+        return;
+      }
+      if (!confirm(`${who} 독서 적립금 ${pending.toLocaleString()}원을 입금 완료로 기록할까요?\n\n오늘(${getTodayDateStr()}) 날짜로 입금 내역에 남아요.`)) return;
+      const id = 'rdep-' + Date.now();
+      markAdded('rdep', id);
+      s.readingDeposits[child].push({ id: id, date: getTodayDateStr(), amount: pending, memo: '독서 적립금' });
+      s.readingDeposits[child].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      commit(s, true);
+      if (typeof triggerParticles === 'function') triggerParticles();
+    }
+
+    function deleteReadingDeposit(child, id) {
+      ensureReadingDeposits(s);
+      const d = (s.readingDeposits[child] || []).find(x => x.id === id);
+      if (!d) return;
+      const who = child === 'mj' ? '💜 MJ' : '💙 BC';
+      if (!confirm(`${who} ${d.date} ${Number(d.amount).toLocaleString()}원 입금 기록을 취소할까요?\n(취소하면 그 금액은 다시 미입금으로 돌아가요)`)) return;
+      markDeleted(id);
+      s.readingDeposits[child] = s.readingDeposits[child].filter(x => x.id !== id);
+      commit(s, true);
+    }
+
+    function renderReadingDeposits() {
+      const box = document.getElementById('rdDepositCards');
+      if (!box) return;
+      ensureReadingDeposits(s);
+      const fmt = n => (Number(n) || 0).toLocaleString() + '원';
+      box.innerHTML = ['mj', 'bc'].map(child => {
+        const earned = readingEarn(child, 'all');
+        const deposited = readingDepositedTotal(child);
+        const pending = earned - deposited;
+        const who = child === 'mj' ? '💜 MJ' : '💙 BC';
+        const items = (s.readingDeposits[child] || []).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+        const rows = items.length ? items.map(d => `
+          <div class="toss-dep-row">
+            <span class="toss-dep-date">${escapeHtml(String(d.date).slice(5).replace('-', '/'))}</span>
+            <span class="toss-dep-amt">+${Number(d.amount).toLocaleString()}원</span>
+            <span class="toss-dep-memo">${escapeHtml(d.memo || '')}</span>
+            <button class="toss-dep-del" onclick="deleteReadingDeposit('${child}','${escapeHtml(d.id)}')" aria-label="입금 취소">🗑</button>
+          </div>`).join('') : '<div class="toss-empty">아직 입금 기록이 없어요.</div>';
+        return `
+          <div class="rd-dep-card ${child}">
+            <div class="rd-dep-head">
+              <span class="rd-dep-who">${who} 독서 적립금</span>
+              <button class="rd-dep-btn ${pending > 0 ? '' : 'off'}" onclick="depositReading('${child}')">${pending > 0 ? fmt(pending) + ' 입금 완료' : '입금 완료'}</button>
+            </div>
+            <div class="toss-sum-grid" style="margin-bottom: 8px;">
+              <div class="toss-sum-box"><div class="toss-sum-label">총 적립</div><div class="toss-sum-val" style="color:#0f172a;">${fmt(earned)}</div></div>
+              <div class="toss-sum-box"><div class="toss-sum-label">입금 완료</div><div class="toss-sum-val" style="color:#059669;">${fmt(deposited)}</div></div>
+              <div class="toss-sum-box"><div class="toss-sum-label">${pending >= 0 ? '미입금' : '초과 입금'}</div><div class="toss-sum-val" style="color:${pending > 0 ? '#d97706' : '#2563eb'};">${fmt(Math.abs(pending))}</div></div>
+            </div>
+            <div class="rd-dep-history">
+              <div class="rd-dep-history-title">입금 내역</div>
+              ${rows}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
     // 입력폼(읽을 책 · 다 읽은 책)은 위 사람 탭·책 종류 탭 선택을 그대로 쓴다 — 폼 안에 같은 선택 버튼을 두지 않는다
     function formWho() {
       if (READ_PEOPLE.some(p => p.key === rdFilter)) return rdFilter;
@@ -6769,6 +6930,7 @@
       const bcEl = document.getElementById('rdEarnBc');
       if (mjEl) mjEl.textContent = fmt(readingEarn('mj', 'all'));
       if (bcEl) bcEl.textContent = fmt(readingEarn('bc', 'all'));
+      renderReadingDeposits();
 
       const all = (s.readingLogs || []).filter(it =>
         (rdFilter === 'all' || it.who === rdFilter) && (rdKind === 'all' || it.type === rdKind));
@@ -8236,7 +8398,7 @@
         }
       }
 
-      // 제출일이 지난 숙제는 오늘 화면에 올리지 않는다(기록은 history에 그대로 남는다)
+      // 제출일이 지난 숙제 중 이미 완료한 것만 오늘 화면에서 뺀다 (못 한 숙제는 마감이 지나도 계속 보인다)
       const activeTasks = curTasks.filter(t => isTaskActiveToday(t) && !isPastDueTask(t));
       const schoolTasks = activeTasks.filter(t => t.section === 'school');
       const academyTasks = activeTasks.filter(t => t.section === 'academy');
