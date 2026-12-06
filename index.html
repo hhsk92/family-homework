@@ -7663,6 +7663,7 @@
       if (!s.trip) return;
       s.trip.rev = Date.now();
       writeTripCheckStorage();
+      tripCloseEditor();
       commit(s, true);
       // 첫 클라우드 읽기 전에 고쳤다면, 읽은 뒤에 한 번 더 올려 준다
       if (!cloudReady) {
@@ -7670,7 +7671,7 @@
       }
     }
 
-    // --- 학사일정: 시간순 타임라인    // --- 학사일정: 시간순 타임라인 (s=시작일, e=끝일, kind=배지 종류) ---
+    // --- 학사일정: 시간순 타임라인 (s=시작일, e=끝일, kind=배지 종류) ---
     const SCH_KINDS = {
       exam: ['시험', 'sb-exam'],
       event: ['행사', 'sb-event'],
