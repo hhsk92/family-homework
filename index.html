@@ -256,37 +256,37 @@
       white-space: nowrap;
     }
 
-    /* 좁은 화면: 탭 7개를 한 줄 가로 스크롤로 — 줄바꿈 없이 옆으로 밀어 넘긴다 */
+    /* 탭 라벨: 넓은 화면은 긴 이름, 좁은 화면은 짧은 이름 */
+    .view-btn .vn-short { display: none; }
+
+    /* 좁은 화면: 탭 7개를 스크롤 없이 두 줄(4 + 3)로 한 화면에 — 12칸 그리드에 4개는 3칸씩, 3개는 4칸씩 */
     @media (max-width: 1080px) {
       .streak-badge { display: none; }
       .view-switcher {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
         gap: 6px;
         padding: 5px;
         border-radius: 18px;
+        overflow: visible;
       }
-      .view-switcher::-webkit-scrollbar { display: none; height: 0; }
       .view-btn {
-        flex: 0 0 auto;
+        grid-column: span 3;
         white-space: nowrap;
         border-radius: 13px;
-        padding: 9px 11px;
+        padding: 9px 3px;
         font-size: 12px;
-        gap: 4px;
+        letter-spacing: -0.4px;
+        gap: 3px;
       }
+      .view-btn:nth-child(n+5) { grid-column: span 4; }
+      .view-btn .vn-long { display: none; }
+      .view-btn .vn-short { display: inline; }
     }
 
-    /* 아주 좁은 폰(430px 이하)에서도 탭은 한 줄 — 글자만 살짝 줄인다 */
+    /* 아주 좁은 폰(430px 이하) — 두 줄 그리드 유지, 글자만 살짝 줄인다 */
     @media (max-width: 430px) {
-      .view-btn { padding: 9px 10px; gap: 4px; letter-spacing: -0.4px; }
+      .view-btn { padding: 8px 3px; gap: 3px; font-size: 11.5px; letter-spacing: -0.4px; }
       .title-group h1 { font-size: 18px; }
       .chick-avatar { width: 52px; height: 52px; }
       .chick-name { font-size: 12.5px; gap: 4px; }
@@ -294,7 +294,7 @@
     }
 
     @media (max-width: 360px) {
-      .view-btn { font-size: 11.5px; padding: 8px 9px; letter-spacing: -0.5px; }
+      .view-btn { font-size: 11px; padding: 8px 2px; letter-spacing: -0.5px; gap: 2px; }
     }
 
     .view-btn.active {
@@ -3630,26 +3630,26 @@
   <!-- View Switcher (Today's Tasks vs Monthly Achievement vs 공용 식물 물주기 vs 공용 쇼핑리스트) -->
   <div class="view-switcher">
     <button class="view-btn active" id="viewBtnToday" onclick="switchView('today')">
-      <span>📝 오늘의 기록</span>
+      <span class="vn-long">📝 오늘의 기록</span><span class="vn-short">📝 오늘기록</span>
     </button>
     <button class="view-btn" id="viewBtnMonth" onclick="switchView('month')">
-      <span>📅 한 달 성취표</span>
+      <span class="vn-long">📅 한 달 성취표</span><span class="vn-short">📅 성취표</span>
       <span class="streak-badge" id="navStreakBadge">🔥 8일 연속</span>
     </button>
     <button class="view-btn" id="viewBtnPlants" onclick="switchView('plants')">
-      <span>🪴 식물 물주기</span>
+      <span class="vn-long">🪴 식물 물주기</span><span class="vn-short">🪴 식물</span>
     </button>
     <button class="view-btn" id="viewBtnShopping" onclick="switchView('shopping')">
-      <span>🛒 쇼핑리스트</span>
+      <span class="vn-long">🛒 쇼핑리스트</span><span class="vn-short">🛒 쇼핑</span>
     </button>
     <button class="view-btn" id="viewBtnReading" onclick="switchView('reading')">
-      <span>📚 독서기록장</span>
+      <span class="vn-long">📚 독서기록장</span><span class="vn-short">📚 독서</span>
     </button>
     <button class="view-btn" id="viewBtnTrip" onclick="switchView('trip')">
-      <span>✈️ 가족 여행</span>
+      <span class="vn-long">✈️ 가족 여행</span><span class="vn-short">✈️ 여행</span>
     </button>
     <button class="view-btn" id="viewBtnSchool" onclick="switchView('school')">
-      <span>🏫 학사일정</span>
+      <span class="vn-long">🏫 학사일정</span><span class="vn-short">🏫 학사일정</span>
     </button>
   </div>
 
@@ -7184,14 +7184,13 @@
       return Math.round((b - a) / 86400000);
     }
 
-    // 처음 들어 있는 기본 일정 — 지금까지 여행 탭에 보이던 구정 서울 → 평창·울진 → 부산 코스 그대로
     // 기본 일정 (2027 구정 · 전 구간 자차) — state.trip 이 없을 때만 채운다.
     // 공개 저장소라 실명·상세 주소는 넣지 않는다 (방배동·개포동·시골 큰댁까지만).
     const TRIP_DEFAULT = {
       "v": 3,
       "tag": "2027 구정",
       "title": "우리 가족 구정 여행",
-      "subtitle": "2/5(금) 종업식 후 자차로 부산 → 서울 · 방배동 → 2/7(일) 설날 아침 시골 큰댁 → 개포동\n2/9(화) 오전 평창 · 2/10(수) 울진 · 2/11(목)~12(금) 부산 귀가는 후보 · 전 구간 자차",
+      "subtitle": "2/5(금) 종업식 후 자차로 부산 → 서울 · 방배동 → 2/7(일) 설날 아침 시골 큰댁 → 시댁 1박(시아버지 생신)\n2/8(월) 개포동 → 2/9(화) 오전 평창 · 2/10(수) 울진 · 2/11(목)~12(금) 부산 귀가는 후보 · 전 구간 자차",
       "days": [
         {
           "id": "d1",
@@ -7245,11 +7244,11 @@
           "id": "d3",
           "date": "2027-02-07",
           "dnum": "2/7",
-          "label": "시골 큰댁 → 개포동",
-          "sub": "2월 7일 일요일 · 설 당일",
+          "label": "시골 큰댁 → 시댁",
+          "sub": "2월 7일 일요일 · 설 당일 · 시아버지 생신",
           "badge": "설날",
           "badgeKind": "",
-          "note": "📌 아침 일찍 자차로 출발",
+          "note": "📌 아침 일찍 자차로 출발 · 시댁에서 1박 더",
           "events": [
             {
               "id": "d3e1",
@@ -7262,10 +7261,18 @@
             {
               "id": "d3e2",
               "time": "오후",
-              "title": "개포동으로 이동",
+              "title": "시댁(방배동)으로 돌아오기",
               "tag": "",
               "tagKind": "",
-              "memo": "큰댁에서 개포동으로 · 짐은 평창 갈 것과 나눠 두기"
+              "memo": "큰댁에서 방배동으로 · 짐은 개포동·평창 갈 것과 나눠 두기"
+            },
+            {
+              "id": "d3e3",
+              "time": "저녁",
+              "title": "시아버지 생신",
+              "tag": "생신",
+              "tagKind": "",
+              "memo": "시댁에서 하룻밤 더 자기 · 생신상·선물·케이크 미리 챙기기"
             }
           ]
         },
@@ -7273,15 +7280,23 @@
           "id": "d4",
           "date": "2027-02-08",
           "dnum": "2/8",
-          "label": "개포동",
+          "label": "방배동 → 개포동",
           "sub": "2월 8일 월요일",
           "badge": "",
           "badgeKind": "",
-          "note": "",
+          "note": "📌 평창 갈 짐 미리 싸기",
           "events": [
             {
               "id": "d4e1",
-              "time": "하루",
+              "time": "오전",
+              "title": "방배동 → 개포동 이동",
+              "tag": "자차",
+              "tagKind": "",
+              "memo": "시댁에서 개포동으로 · 연휴 마지막 날이라 길 상황 보고 출발"
+            },
+            {
+              "id": "d4e2",
+              "time": "오후",
               "title": "개포동에서 하루",
               "tag": "",
               "tagKind": "",
@@ -7412,14 +7427,14 @@
             {
               "id": "pseoul",
               "title": "방배동·개포동 일정 조율",
-              "sub": "2/6~8 · 개포동은 2/7 오후에 이동",
+              "sub": "2/6~8 · 개포동은 2/8에 이동",
               "due": "2/6",
               "done": false
             },
             {
               "id": "pseollal",
               "title": "설날 시골 큰댁 방문 준비",
-              "sub": "2/7 아침 일찍 · 세뱃돈 봉투·여벌옷",
+              "sub": "2/7 아침 일찍 · 세뱃돈 봉투·여벌옷 · 시아버지 생신 선물",
               "due": "2/7",
               "done": false
             },
