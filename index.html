@@ -229,7 +229,7 @@
     /* View Switcher */
     .view-switcher {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 5px;
       background: #e2e8f0;
       padding: 4px;
@@ -256,8 +256,8 @@
       white-space: nowrap;
     }
 
-    /* 좁은 폰 화면: 탭이 5개라 한 줄에 넣으면 글자가 잘리므로 3+2 두 줄로 접어 크게 보여준다 */
-    @media (max-width: 700px) {
+    /* 좁은 화면: 탭이 7개라 한 줄에 넣으면 글자가 잘리므로 3+2+2 세 줄로 접어 크게 보여준다 */
+    @media (max-width: 1080px) {
       .streak-badge { display: none; }
       .view-switcher {
         grid-template-columns: repeat(6, 1fr);
@@ -275,7 +275,9 @@
       .view-btn:nth-child(2),
       .view-btn:nth-child(3) { grid-column: span 2; }
       .view-btn:nth-child(4),
-      .view-btn:nth-child(5) { grid-column: span 3; }
+      .view-btn:nth-child(5),
+      .view-btn:nth-child(6),
+      .view-btn:nth-child(7) { grid-column: span 3; }
     }
 
     /* 아주 좁은 폰(360px 이하)에서도 한 줄에 들어가게 */
@@ -2944,6 +2946,484 @@
       font-weight: 700;
       color: #94a3b8;
     }
+
+    /* ===== ✈️ 우리 가족 여행 · 🏫 학사일정 (정적 정보 탭 — 숙제·적립과 무관) ===== */
+    .info-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+      margin-bottom: 10px;
+    }
+
+    .info-sub-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .info-intro {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 11px 12px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .info-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 9px;
+      line-height: 1.5;
+    }
+
+    /* --- 여행: 상단 요약 --- */
+    .trip-hero {
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.22);
+    }
+
+    .trip-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trip-hero h2 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+    }
+
+    .trip-hero p {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      opacity: 0.94;
+      margin-top: 5px;
+    }
+
+    .trip-count {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 9999px;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+
+    .trip-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .trip-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .trip-pill b { font-weight: 900; }
+
+    /* --- 여행: 날짜별 카드 --- */
+    .trip-day {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 13px 14px 9px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .trip-day-h {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .trip-dnum {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: #eef2ff;
+      color: #4338ca;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .trip-dnum small { font-size: 9.5px; font-weight: 800; opacity: 0.75; }
+
+    .trip-day-t {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+    }
+
+    .trip-day-s {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .trip-ev {
+      display: flex;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px dashed #eef2f7;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .trip-ev-t {
+      flex-shrink: 0;
+      min-width: 42px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #0369a1;
+      padding-top: 1px;
+      text-align: left;
+    }
+
+    .trip-ev b { color: #0f172a; font-weight: 800; }
+
+    .tag-mini {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      margin-left: 3px;
+      vertical-align: 1px;
+      white-space: nowrap;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .tag-mini.warn { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+    .tag-mini.plan { color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+    .tag-mini.gray { color: #475569; background: #f1f5f9; border-color: #e2e8f0; }
+
+    .trip-maybe {
+      border-style: dashed;
+      border-color: #c7d2fe;
+      background: #fbfbff;
+    }
+
+    .trip-maybe-line {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #6d28d9;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 7px 9px;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    /* --- 여행: 체크리스트 (이 기기에만 저장 · Firestore 상태와 무관) --- */
+    .trip-check-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 13px 14px 8px;
+      margin-bottom: 11px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .trip-check-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .trip-check-cnt {
+      margin-left: auto;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #0369a1;
+      background: #e0f2fe;
+      border-radius: 9999px;
+      padding: 2px 8px;
+    }
+
+    .trip-bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .trip-bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1);
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+
+    .trip-chk {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      border-top: 1px dashed #eef2f7;
+      cursor: pointer;
+    }
+
+    .trip-chk input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+    .trip-box {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .trip-chk input:checked + .trip-box {
+      background: #0ea5e9;
+      border-color: #0ea5e9;
+    }
+
+    .trip-chk input:checked + .trip-box::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .trip-chk-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .trip-chk-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+
+    .trip-chk input:checked ~ .trip-chk-txt {
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .trip-chk input:checked ~ .trip-chk-txt .trip-chk-sub { text-decoration: none; }
+
+    .trip-due {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #64748b;
+      background: #f1f5f9;
+      border-radius: 9999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    /* --- 학사일정 --- */
+    .sch-next {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 13px;
+    }
+
+    .sch-next-k {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 900;
+      color: #4338ca;
+      letter-spacing: 0.2px;
+    }
+
+    .sch-next-v {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.45;
+      letter-spacing: -0.2px;
+    }
+
+    .sch-next-dday {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #4f46e5;
+      border-radius: 12px;
+      padding: 7px 10px;
+      white-space: nowrap;
+    }
+
+    .sch-month {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 13px 14px 7px;
+      margin-bottom: 11px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .sch-month-h {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+      margin-bottom: 7px;
+    }
+
+    .sch-per {
+      font-size: 10px;
+      font-weight: 800;
+      color: #6366f1;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      border-radius: 9999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .sch-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 0;
+      border-top: 1px dashed #eef2f7;
+    }
+
+    .sch-d {
+      flex-shrink: 0;
+      min-width: 66px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 3px 6px;
+      text-align: center;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .sch-t {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .sch-t b { color: #0f172a; font-weight: 800; }
+
+    .sch-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 900;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      margin-left: 4px;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
+
+    .sb-exam { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; }
+    .sb-event { color: #6d28d9; background: #f3e8ff; border: 1px solid #e9d5ff; }
+    .sb-vac { color: #047857; background: #dcfce7; border: 1px solid #bbf7d0; }
+    .sb-camp { color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; }
+    .sb-trip { color: #15803d; background: #f0fdf4; border: 1px solid #86efac; }
+    .sb-off { color: #b45309; background: #fffbeb; border: 1px solid #fde68a; }
+    .sb-school { color: #3730a3; background: #eef2ff; border: 1px solid #e0e7ff; }
+
+    .sch-row.sch-past { opacity: 0.5; }
+    .sch-row.sch-past .sch-d { color: #94a3b8; }
+
+    .sch-row.sch-next-row {
+      background: #f0f9ff;
+      box-shadow: inset 0 0 0 1px #bae6fd;
+      border-top-color: transparent;
+      border-radius: 10px;
+      padding: 8px 7px;
+    }
+
+    .sch-row.sch-next-row .sch-d {
+      background: #0284c7;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -2993,6 +3473,12 @@
     </button>
     <button class="view-btn" id="viewBtnReading" onclick="switchView('reading')">
       <span>📚 독서기록장</span>
+    </button>
+    <button class="view-btn" id="viewBtnTrip" onclick="switchView('trip')">
+      <span>✈️ 가족 여행</span>
+    </button>
+    <button class="view-btn" id="viewBtnSchool" onclick="switchView('school')">
+      <span>🏫 학사일정</span>
     </button>
   </div>
 
@@ -3317,6 +3803,175 @@
     <div class="rd-list" id="rdList"></div>
     <div class="rd-note">가족 탭을 바꾸면 그 사람 책만 보여요 · 기록은 가족이 같이 봐요</div>
   </div> <!-- /#readingView -->
+
+  <!-- ✈️ 가족 여행 View: 2027 봄방학 여행 일정·체크리스트 (정적 정보 · 숙제 아님) -->
+  <div id="tripView" style="display:none;">
+    <div class="info-title">
+      <span>✈️ 우리 가족 여행</span>
+      <span class="info-sub-tag">2027 봄방학</span>
+    </div>
+
+    <div class="trip-hero">
+      <div class="trip-hero-top">
+        <div>
+          <h2>이모네와 함께하는 2월 여행</h2>
+          <p>2/13(토)~19(금) · 부산 5일 → 서울 1박 → 강촌 1박 2일<br>어른 4 · 초등 4 · 막내 1 = 모두 9명</p>
+        </div>
+        <span class="trip-count" id="tripCountdown">D-</span>
+      </div>
+      <div class="trip-pills">
+        <span class="trip-pill"><b>2/13~17</b> 부산</span>
+        <span class="trip-pill"><b>2/17~18</b> 서울</span>
+        <span class="trip-pill"><b>2/18~19</b> 강촌 🎿</span>
+        <span class="trip-pill"><b>2/10~12</b> 평창·울진 (미정)</span>
+        <span class="trip-pill">🎂 <b>2/18</b> 부모님 결혼기념일</span>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top: 4px;">📌 확정 일정</div>
+    <div class="section-hint">날짜를 누르면 그날 할 일이 순서대로 보여요 · 건물 이름·시간은 바뀔 수 있어요</div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">13<small>토</small></span>
+        <div>
+          <div class="trip-day-t">부산 집결 · 이모네 도착</div>
+          <div class="trip-day-s">2월 13일 토요일</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span>이모네 아이들 부산 도착 — 초등 2명 + 막내(6세)<span class="tag-mini gray">시간 조율 중</span></span></div>
+      <div class="trip-ev"><span class="trip-ev-t">저녁</span><span><b>첫날 저녁 · 이재모피자</b><span class="tag-mini warn">웨이팅 주의</span><br>부산역 가까운 지점 추천 · 예약은 안 되고 매장에서만 대기 등록 · 토요일은 일찍 닫을 수 있으니 줄이 길면 포장으로</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">14<small>일</small></span>
+        <div>
+          <div class="trip-day-t">영도 데이</div>
+          <div class="trip-day-s">2월 14일 일요일 · 해양박물관 + 공간 307</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">10:00</span><span><b>국립해양박물관</b><span class="tag-mini">무료</span><br>상설전시 무료 관람 · 영도</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>영도공간 307</b><span class="tag-mini">무료</span><span class="tag-mini plan">사전예약 필수</span><br>VR·클라이밍·레이저 사격 등 <b>2시간 체험</b> · 화~일 10:00~17:00 (월 휴관) · 박물관과 가까워 걸어서 이동</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">점심</span><span>박물관과 307 사이에서 — 아이들 4명 기준으로 한 곳 미리 정해 두면 편해요</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">15<small>월</small></span>
+        <div>
+          <div class="trip-day-t">금융 데이 · 문현</div>
+          <div class="trip-day-s">2월 15일 월요일 · 같은 건물 박물관 두 곳</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">12:00</span><span><b>점심 먼저</b><br>박물관은 점심시간(12~13시)에 관람이 안 돼요 — 먹고 올라가기</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">13:00</span><span><b>자본시장역사박물관</b><span class="tag-mini">무료</span><br>51층 · 오후 13:00~17:30 (입장 마감 17:00) · 예약 없이 자유관람 · <b>1~2층에서 신분증으로 출입증</b> 받기 · 핵심만 보면 30~40분</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">15:00</span><span><b>증권박물관</b><span class="tag-mini">무료</span><br>같은 건물 2층 · 15시 현장 해설에 맞추면 딱 이어져요</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">선택</span><span>체력이 남으면 화폐전시관·금융역사관까지 (가족은 개별 관람으로)</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">16<small>화</small></span>
+        <div>
+          <div class="trip-day-t">역사 · 시장 데이</div>
+          <div class="trip-day-s">2월 16일 화요일 · 근현대역사관 + 국제시장·깡통시장</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">10:00</span><span><b>부산근현대역사관</b><span class="tag-mini">무료</span><br>09:00~18:00 · 월 휴관이라 화요일은 문제없어요 · 건물 자체가 볼거리</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">11:30</span><span><b>국제시장 · 부평깡통시장</b><span class="tag-mini gray">도보 5~8분</span><br>문구·소품샵 구경, 국제시장 문구거리와 완구점에서 학용품·장난감 싸게 고르기</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">점심</span><span>시장 간식으로 가볍게 → 바로 옆 <b>보수동 책방골목</b>까지 걸어서 10분</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">대안</span><span>비가 오면 <b>부산과학체험관</b><span class="tag-mini">무료</span>로 바꾸기 — 몸으로 만지는 체험 위주</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span>짐 싸기 · 다음 날 서울 갈 준비</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">17<small>수</small></span>
+        <div>
+          <div class="trip-day-t">서울 이동</div>
+          <div class="trip-day-s">2월 17일 수요일 · 엄마 + 초등 4명</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">오전</span><span>부산 마무리 · 아이들 간식 챙기기</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>KTX 부산 → 서울</b><span class="tag-mini plan">5명</span><br>표는 1월 중순에 열려요 · 어른·이모네는 차량으로 따로 이동</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">저녁</span><span><b>서울 외갓집 1박</b><span class="tag-mini">확정</span><br>다음 날 아침 바로 강촌으로 출발하니 짐은 들고 나갈 수 있게 정리</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">18<small>목</small></span>
+        <div>
+          <div class="trip-day-t">강촌 ① · 부모님 결혼기념일 🎂</div>
+          <div class="trip-day-s">2월 18일 목요일 · 9명 1박 2일 시작</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">오전</span><span><b>서울 → 강촌</b><br>이모부 차량(남자아이 둘 + 부모님) / 엄마 + 초등 아이들은 ITX</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>체크인 · 디럭스 1실</b><br>약 60평 · 방 3 · 욕실 2 · 모바일 비대면 체크인이라 프런트에 들를 필요 없어요</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">~18:00</span><span><b>눈썰매</b> 09:00~18:00 · 막내까지 같이 탈 수 있는 코스로</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">저녁</span><span><b>부모님 결혼기념일 저녁</b> — 9명 다 같이 (숙소 식사인지 외식인지는 이모네와 정리)</span></div>
+    </div>
+
+    <div class="trip-day">
+      <div class="trip-day-h">
+        <span class="trip-dnum">19<small>금</small></span>
+        <div>
+          <div class="trip-day-t">강촌 ② · 귀가</div>
+          <div class="trip-day-s">2월 19일 금요일</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">오전</span><span><b>초등 4명 스키스쿨 1:4 강습</b><br>리조트 직영 · 주간 09:00~17:00 운영 · 접수는 이모부 담당</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">낮</span><span>눈썰매 · 자유 시간 — 강습 마친 아이들과 마지막으로</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">오후</span><span><b>체크아웃</b> · 서울 복귀 또는 부산 귀가<br>부산으로 오면 귀가 KTX(1월 중순 오픈) 챙기기</span></div>
+    </div>
+
+    <div class="trip-day trip-maybe">
+      <div class="trip-day-h">
+        <span class="trip-dnum" style="background:#f5f3ff; color:#6d28d9;">10<small>~12</small></span>
+        <div>
+          <div class="trip-day-t">평창 · 울진 2박 3일 <span class="tag-mini plan">미정</span></div>
+          <div class="trip-day-s">2월 10일(수)~12일(금) · 가면 여행이 사흘 길어져요</div>
+        </div>
+      </div>
+      <div class="trip-ev"><span class="trip-ev-t">2/10</span><span>서울역 → 휘닉스파크 약 2시간 30분 · 숙소 후보 <b>한화리조트 평창</b></span></div>
+      <div class="trip-ev"><span class="trip-ev-t">2/11</span><span><b>국립해양과학관</b>(무료 · 09:30~17:30 · 월 휴관이라 목요일이 안전) → 덕구온천 1박</span></div>
+      <div class="trip-ev"><span class="trip-ev-t">2/12</span><span>덕구온천 → 부산 약 3시간 30분 · 도착하면 이모네 맞을 준비</span></div>
+      <div class="trip-maybe-line">📌 1월에 갈지 말지 정하면 돼요 — 숙소·휴관일만 확인해 둔 후보 일정이에요</div>
+    </div>
+
+    <div class="section-title" style="margin-top: 20px;">✅ 여행 체크리스트</div>
+    <div class="section-hint">체크는 이 기기에만 저장돼요 · 숙제 달성률·토스 적립과는 따로예요</div>
+
+    <div class="trip-check-card">
+      <div class="trip-check-head">📌 사전 확인 · 예약 <span class="trip-check-cnt" id="tripCntPrep">0/0</span></div>
+      <div class="trip-bar"><i id="tripBarPrep"></i></div>
+      <div id="tripChkPrep"></div>
+    </div>
+
+    <div class="trip-check-card">
+      <div class="trip-check-head">🧳 준비물 <span class="trip-check-cnt" id="tripCntGear">0/0</span></div>
+      <div class="trip-bar"><i id="tripBarGear"></i></div>
+      <div id="tripChkGear"></div>
+    </div>
+
+    <div class="info-note">여행 정보는 바뀔 수 있어요 · 숙소·스키 접수는 이모네와 함께 확인해요</div>
+  </div> <!-- /#tripView -->
+
+  <!-- 🏫 학사일정 View: 우리 학교 학사일정 타임라인 (정적 정보 · 숙제 아님) -->
+  <div id="schoolView" style="display:none;">
+    <div class="info-title">
+      <span>🏫 학사일정</span>
+      <span class="info-sub-tag">12월 ~ 3월</span>
+    </div>
+    <div class="info-intro">
+      시험·행사·방학·캠프를 시간순으로 모았어요 📅<br>
+      여행 기간은 초록색 <b>여행</b> 표시로 구분돼요
+    </div>
+
+    <div class="sch-next" id="schNextCard"></div>
+    <div id="schMonths"></div>
+    <div class="info-note">학교 안내(하이클래스)가 바뀌면 이 화면도 함께 고쳐 둘게요</div>
+  </div> <!-- /#schoolView -->
 
   <!-- Day Detail View (달력에서 지난 날짜를 누르면 열림) — 오늘의 기록과 같은 구성, 날짜만 해당 날짜 -->
   <div id="dayView" style="display:none;">
@@ -4347,12 +5002,16 @@
       const plantsEl = document.getElementById('plantsView');
       const shoppingEl = document.getElementById('shoppingView');
       const readingEl = document.getElementById('readingView');
+      const tripEl = document.getElementById('tripView');
+      const schoolEl = document.getElementById('schoolView');
       const childTabs = document.getElementById('childTabs');
       const btnToday = document.getElementById('viewBtnToday');
       const btnMonth = document.getElementById('viewBtnMonth');
       const btnPlants = document.getElementById('viewBtnPlants');
       const btnShopping = document.getElementById('viewBtnShopping');
       const btnReading = document.getElementById('viewBtnReading');
+      const btnTrip = document.getElementById('viewBtnTrip');
+      const btnSchool = document.getElementById('viewBtnSchool');
 
       todayEl.style.display = view === 'today' ? 'block' : 'none';
       monthEl.style.display = view === 'month' ? 'block' : 'none';
@@ -4360,20 +5019,26 @@
       if (plantsEl) plantsEl.style.display = view === 'plants' ? 'block' : 'none';
       if (shoppingEl) shoppingEl.style.display = view === 'shopping' ? 'block' : 'none';
       if (readingEl) readingEl.style.display = view === 'reading' ? 'block' : 'none';
-      // 식물 물주기·쇼핑리스트·독서기록장은 공용이라 아이 탭(MJ/BC)을 숨긴다
-      if (childTabs) childTabs.style.display = (view === 'plants' || view === 'shopping' || view === 'reading') ? 'none' : 'grid';
+      if (tripEl) tripEl.style.display = view === 'trip' ? 'block' : 'none';
+      if (schoolEl) schoolEl.style.display = view === 'school' ? 'block' : 'none';
+      // 식물 물주기·쇼핑리스트·독서기록장·여행·학사일정은 공용이라 아이 탭(MJ/BC)을 숨긴다
+      const sharedViews = ['plants', 'shopping', 'reading', 'trip', 'school'];
+      if (childTabs) childTabs.style.display = sharedViews.indexOf(view) !== -1 ? 'none' : 'grid';
 
       btnToday.classList.toggle('active', view === 'today');
       btnMonth.classList.toggle('active', view === 'month' || view === 'day');
       if (btnPlants) btnPlants.classList.toggle('active', view === 'plants');
       if (btnShopping) btnShopping.classList.toggle('active', view === 'shopping');
       if (btnReading) btnReading.classList.toggle('active', view === 'reading');
+      if (btnTrip) btnTrip.classList.toggle('active', view === 'trip');
+      if (btnSchool) btnSchool.classList.toggle('active', view === 'school');
 
       if (view === 'month') renderCalendar();
       if (view === 'day') renderDayView();
       if (view === 'plants') renderPlants();
       if (view === 'shopping') renderShopping();
       if (view === 'reading') { syncReadingPersonToActiveTab(); renderReadingLogs(); }
+      if (view === 'trip' || view === 'school') renderInfoTabs();
       updateDateDisplay();
       window.scrollTo({ top: 0 });
     }
@@ -6402,6 +7067,242 @@
       // 내용이 그대로면 다시 그리지 않는다 (10초 자동 동기화 때 버튼 탭이 씹히지 않게)
       if (html !== rtRenderedSig) { box.innerHTML = html; rtRenderedSig = html; }
       renderEarnPreview();
+    }
+
+    // ===== ✈️ 우리 가족 여행 · 🏫 학사일정 (정적 정보 탭 — Firestore state와 무관) =====
+    // 두 탭의 내용은 코드 안의 고정 데이터다. Firestore `state` 문서(숙제·성취표·식물·쇼핑·독서)는
+    // 읽지도 쓰지도 않으므로 문서 크기·기존 스키마에 영향이 없다.
+    // 여행 체크 상태만 이 기기의 localStorage에 따로 둔다 (다른 기기와 동기화하지 않음).
+    const TRIP_CHK_KEY = 'fh_trip_chk_v1';
+
+    const TRIP_CHECKS = [
+      {
+        id: 'prep',
+        title: '📌 사전 확인 · 예약',
+        cntEl: 'tripCntPrep',
+        barEl: 'tripBarPrep',
+        listEl: 'tripChkPrep',
+        items: [
+          { k: 'p307', title: '영도공간 307 사전예약', sub: '2/14(일) · 2월 예약이 열리면 바로', due: '2월 초' },
+          { k: 'pktx', title: '2/17 부산→서울 KTX 5명 예매', sub: '엄마 + 초등 4명 · 예매는 1월 중순 오픈', due: '1월 중순' },
+          { k: 'pski', title: '강촌 스키스쿨 1:4 접수 확인', sub: '이모부 담당 · 12/1 오픈', due: '확인 중' },
+          { k: 'pcancel', title: '강촌 숙소 무료취소 마감 확인', sub: '2/13까지 100% 무료 취소', due: '2/13' },
+          { k: 'pacademy', title: '학원·레슨 휴강·보강 조율', sub: '2/18~19 · 첼로 · 토피아 · 수영', due: '조율' },
+          { k: 'pkrx', title: '자본시장역사박물관 관람 조건', sub: '2/15 오후 1시 이후 · 예약 없이 · 신분증 지참', due: '당일' },
+          { k: 'pmuseum', title: '국립해양박물관 관람 확인', sub: '2/14(일) · 무료 · 개별 관람', due: '당일' },
+          { k: 'pmarket', title: '2/16 역사관·시장 코스 확정', sub: '들를 문구·완구점 정하기 (비 오면 과학체험관)', due: '2/16' },
+          { k: 'pseoul', title: '서울 체류 · 귀가 KTX 확인', sub: '숙소는 외갓집 확정 · 2/19 서울 복귀 or 부산 귀가', due: '확인' },
+          { k: 'ppyeongchang', title: '2/10~12 평창·울진 갈지 결정', sub: '한화리조트 평창 · 국립해양과학관 · 덕구온천', due: '미정' },
+          { k: 'pwelcome', title: '2/13 이모네 맞이 준비', sub: '침구 · 첫날 저녁 · 간식', due: '2/13' }
+        ]
+      },
+      {
+        id: 'gear',
+        title: '🧳 준비물',
+        cntEl: 'tripCntGear',
+        barEl: 'tripBarGear',
+        listEl: 'tripChkGear',
+        items: [
+          { k: 'gski', title: '스키복 · 방한장갑 · 고글 · 넥워머', sub: '초등 4명 + 막내 사이즈 확인' },
+          { k: 'gclothes', title: '아이들 여벌옷 · 내복', sub: '부산 5일 + 강촌 2일 분량' },
+          { k: 'gmeds', title: '상비약 · 멀미약', sub: 'KTX·차 이동이 많은 일정' },
+          { k: 'gsnack', title: 'KTX 간식 · 보조배터리', sub: '2/17 5명 이동 대비' },
+          { k: 'gid', title: '신분증', sub: '박물관 출입증 · KTX 탑승' },
+          { k: 'gkid', title: '막내 방한 모자 · 여벌 장갑', sub: '눈썰매용' },
+          { k: 'gwater', title: '스키장 간식 · 물', sub: '슬로프 사이 요기거리' }
+        ]
+      }
+    ];
+
+    // 오늘(KST)에서 dateStr 까지 남은 날 수
+    function kstDaysUntil(dateStr) {
+      const t = kstTodayParts();
+      const p = String(dateStr).split('-').map(Number);
+      const a = Date.UTC(t.y, t.m - 1, t.d);
+      const b = Date.UTC(p[0], p[1] - 1, p[2]);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function readTripChecks() {
+      try {
+        const raw = localStorage.getItem(TRIP_CHK_KEY);
+        const v = raw ? JSON.parse(raw) : {};
+        return (v && typeof v === 'object') ? v : {};
+      } catch (e) { return {}; }
+    }
+
+    function writeTripChecks(v) {
+      try { localStorage.setItem(TRIP_CHK_KEY, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 동작 */ }
+    }
+
+    function setTripCheck(key, checked) {
+      const v = readTripChecks();
+      if (checked) v[key] = 1; else delete v[key];
+      writeTripChecks(v);
+      TRIP_CHECKS.forEach(group => {
+        if (group.items.some(it => it.k === key)) paintTripProgress(group);
+      });
+    }
+
+    function paintTripProgress(group) {
+      const saved = readTripChecks();
+      const done = group.items.filter(it => saved[it.k]).length;
+      const total = group.items.length;
+      const cnt = document.getElementById(group.cntEl);
+      if (cnt) cnt.textContent = done + '/' + total;
+      const bar = document.getElementById(group.barEl);
+      if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    }
+
+    function renderTripChecks() {
+      const saved = readTripChecks();
+      TRIP_CHECKS.forEach(group => {
+        const list = document.getElementById(group.listEl);
+        if (!list) return;
+        list.innerHTML = group.items.map(it => `
+          <label class="trip-chk">
+            <input type="checkbox" onchange="setTripCheck('${it.k}', this.checked)"${saved[it.k] ? ' checked' : ''}>
+            <span class="trip-box"></span>
+            <span class="trip-chk-txt">${it.title}${it.sub ? `<span class="trip-chk-sub">${it.sub}</span>` : ''}</span>
+            ${it.due ? `<span class="trip-due">${it.due}</span>` : ''}
+          </label>`).join('');
+        paintTripProgress(group);
+      });
+    }
+
+    function paintTripCountdown() {
+      const el = document.getElementById('tripCountdown');
+      if (!el) return;
+      const today = kstTodayStr();
+      const start = '2027-02-13', end = '2027-02-19';
+      if (today > end) el.textContent = '다녀왔어요 🎉';
+      else if (today >= start) el.textContent = '여행 중 🎉';
+      else el.textContent = 'D-' + kstDaysUntil(start);
+    }
+
+    // --- 학사일정: 시간순 타임라인 (s=시작일, e=끝일, kind=배지 종류) ---
+    const SCH_KINDS = {
+      exam: ['시험', 'sb-exam'],
+      event: ['행사', 'sb-event'],
+      vac: ['방학', 'sb-vac'],
+      camp: ['캠프', 'sb-camp'],
+      trip: ['여행', 'sb-trip'],
+      off: ['휴일', 'sb-off'],
+      school: ['학교', 'sb-school']
+    };
+
+    const SCHOOL_MONTHS = [
+      {
+        title: '12월 · 2학기 마무리',
+        per: 'CIE · 기말평가',
+        rows: [
+          { d: '12/3(목)', s: '2026-12-03', e: '2026-12-03', kind: 'event', t: '철새 탐조 (4~6학년)' },
+          { d: '12/7~11', s: '2026-12-07', e: '2026-12-11', kind: 'exam', t: '<b>CIE Speaking Test 주간</b> · MJ 12/10(목) 4~5교시' },
+          { d: '12/14~18', s: '2026-12-14', e: '2026-12-18', kind: 'exam', t: '<b>CIE Written Test 주간</b> · MJ 12/15(화) 4교시' },
+          { d: '12/17(목)', s: '2026-12-17', e: '2026-12-17', kind: 'exam', t: '<b>2학기 기말평가</b> · MJ 수학·사회' },
+          { d: '12/18(금)', s: '2026-12-18', e: '2026-12-18', kind: 'exam', t: '<b>2학기 기말평가</b> · MJ 국어·과학 / BC 국어·수학' },
+          { d: '12/21(월)', s: '2026-12-21', e: '2026-12-21', kind: 'event', t: '<b>아나바다 나눔페어</b>' },
+          { d: '12/25(금)', s: '2026-12-25', e: '2026-12-25', kind: 'off', t: '성탄절' },
+          { d: '12/29(화)', s: '2026-12-29', e: '2026-12-29', kind: 'event', t: '<b>Festival</b>' },
+          { d: '12/30(수)', s: '2026-12-30', e: '2026-12-30', kind: 'vac', t: '<b>겨울방학식</b>' }
+        ]
+      },
+      {
+        title: '1월 · 겨울방학',
+        per: '12/31~1/24',
+        rows: [
+          { d: '12/31~1/24', s: '2026-12-31', e: '2027-01-24', kind: 'vac', t: '<b>겨울방학</b>' },
+          { d: '1/3~6', s: '2027-01-03', e: '2027-01-06', kind: 'camp', t: '<b>일본 스키캠프</b> (4~6학년) · 참가 여부 확인' },
+          { d: '1/4~15', s: '2027-01-04', e: '2027-01-15', kind: 'camp', t: '<b>교내 겨울방학 캠프</b>' },
+          { d: '1/18~22', s: '2027-01-18', e: '2027-01-22', kind: 'camp', t: 'MJ <b>오케스트라 캠프</b> 9:30~12:00' },
+          { d: '1/25(월)', s: '2027-01-25', e: '2027-01-25', kind: 'school', t: '<b>등교 시작</b> (1/25~2/5)' },
+          { d: '1/26(화)', s: '2027-01-26', e: '2027-01-26', kind: 'event', t: '<b>수학축전</b>' },
+          { d: '1/26~29', s: '2027-01-26', e: '2027-01-29', kind: 'event', t: '<b>CIC</b>' },
+          { d: '1/29(금)', s: '2027-01-29', e: '2027-01-29', kind: 'event', t: '<b>Grand Gala</b>' }
+        ]
+      },
+      {
+        title: '2월 · 종업식 · 봄방학',
+        per: '2/5 종업식',
+        rows: [
+          { d: '2/1~5', s: '2027-02-01', e: '2027-02-05', kind: 'event', t: '<b>CIE Festival</b>' },
+          { d: '2/5(금)', s: '2027-02-05', e: '2027-02-05', kind: 'vac', t: '<b>종업식</b> — 여기서부터 봄방학' },
+          { d: '2/6~9', s: '2027-02-06', e: '2027-02-09', kind: 'off', t: '<b>구정 연휴</b>' },
+          { d: '2/10~12', s: '2027-02-10', e: '2027-02-12', kind: 'trip', t: '서울·평창·울진 2박 3일 <b>(미정)</b>' },
+          { d: '2/13~17', s: '2027-02-13', e: '2027-02-17', kind: 'trip', t: '<b>부산 · 이모네 방문</b> — 영도 · 문현 · 역사/시장' },
+          { d: '2/17~18', s: '2027-02-17', e: '2027-02-18', kind: 'trip', t: '<b>서울 외갓집</b> (KTX 5명)' },
+          { d: '2/18~19', s: '2027-02-18', e: '2027-02-19', kind: 'trip', t: '<b>강촌 스키</b> 9명 1박 2일 · 부모님 결혼기념일' },
+          { d: '2/28(일)', s: '2027-02-28', e: '2027-02-28', kind: 'vac', t: '봄방학 끝' }
+        ]
+      },
+      {
+        title: '3월 · 새 학기',
+        per: '새 학년',
+        rows: [
+          { d: '3/2(화)', s: '2027-03-02', e: '2027-03-02', kind: 'school', t: '<b>개학</b> — 새 학년 시작' }
+        ]
+      }
+    ];
+
+    function allSchoolRows() {
+      const out = [];
+      SCHOOL_MONTHS.forEach((m, mi) => m.rows.forEach((r, ri) => out.push(Object.assign({ key: mi + '-' + ri }, r))));
+      return out;
+    }
+
+    // 오늘 기준으로 '지금 진행 중'이거나 '가장 먼저 다가오는' 일정 한 건
+    function nextSchoolRow() {
+      const today = kstTodayStr();
+      return allSchoolRows().find(r => r.e >= today) || null;
+    }
+
+    function paintSchoolNext() {
+      const el = document.getElementById('schNextCard');
+      if (!el) return;
+      const r = nextSchoolRow();
+      if (!r) {
+        el.innerHTML = '<span class="sch-next-k">다음 일정</span><span class="sch-next-v">앞으로 잡힌 일정이 없어요</span>';
+        return;
+      }
+      const today = kstTodayStr();
+      let dd;
+      if (r.s <= today && r.e >= today) {
+        dd = '진행 중';
+      } else {
+        const n = kstDaysUntil(r.s);
+        dd = n === 0 ? '오늘' : (n === 1 ? '내일' : 'D-' + n);
+      }
+      el.innerHTML = '<span class="sch-next-k">다음 일정</span>'
+        + '<span class="sch-next-v">' + r.t + '<br><span style="font-size:10.5px;font-weight:800;color:#4338ca;">' + r.d + '</span></span>'
+        + '<span class="sch-next-dday">' + dd + '</span>';
+    }
+
+    function renderSchoolCalendar() {
+      paintSchoolNext();
+      const box = document.getElementById('schMonths');
+      if (!box) return;
+      const today = kstTodayStr();
+      const next = nextSchoolRow();
+      const nextKey = next ? next.key : '';
+      box.innerHTML = SCHOOL_MONTHS.map((m, mi) => {
+        const rows = m.rows.map((r, ri) => {
+          const key = mi + '-' + ri;
+          const kind = SCH_KINDS[r.kind] || ['', 'sb-event'];
+          const cls = (r.e < today ? ' sch-past' : '') + (key === nextKey ? ' sch-next-row' : '');
+          return '<div class="sch-row' + cls + '">'
+            + '<span class="sch-d">' + r.d + '</span>'
+            + '<span class="sch-t">' + r.t + '<span class="sch-badge ' + kind[1] + '">' + kind[0] + '</span></span>'
+            + '</div>';
+        }).join('');
+        return '<div class="sch-month"><div class="sch-month-h">' + m.title + '<span class="sch-per">' + m.per + '</span></div>' + rows + '</div>';
+      }).join('');
+    }
+
+    // 두 탭을 화면에 그린다 (열 때·날짜가 바뀔 때)
+    function renderInfoTabs() {
+      paintTripCountdown();
+      renderTripChecks();
+      renderSchoolCalendar();
     }
 
     function render() {
