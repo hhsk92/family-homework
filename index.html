@@ -9374,6 +9374,7 @@
     let wsTab = 'mj';
     let wsSheetKey = null;
     let wsBindDone = false;
+    let wsLastSig = '';
 
     function wsParseMin(t) {
       const p = String(t).split(':');
@@ -9629,12 +9630,37 @@
       if (e3) e3.innerHTML = '<span class="dw mj">💜 <b>' + pm.done + '/' + pm.total + '</b></span> · <span class="dw bc">💙 <b>' + pb.done + '/' + pb.total + '</b></span>';
     }
 
+    function wsSignature() {
+      /* 그린 결과가 달라지는 것(오늘 요일·체크 상태)만 모은다 — 15초 동기화마다 다시 그리지 않으려고 */
+      const parts = [wsTodayKey() || '-'];
+      ['mj', 'bc'].forEach(function (child) {
+        const data = (child === 'mj') ? WS_MJ : WS_BC;
+        for (let i = 0; i < data.length; i++) {
+          const it = data[i];
+          if (it.kind) continue;
+          for (let j = 0; j < it.days.length; j++) {
+            if (wsIsDone(child, it.days[j], it.id)) parts.push(child + it.days[j] + it.id);
+          }
+        }
+      });
+      return parts.join(',');
+    }
+
     function renderWeeklySchedule() {
       wsBindOnce();
       const gm = document.getElementById('wsGridMj');
       const gb = document.getElementById('wsGridBc');
       const ga = document.getElementById('wsGridAll');
       if (!gm || !gb || !ga) return;
+
+      /* 이미 같은 내용으로 그려져 있으면 그대로 둔다 (스크롤·타이 먼 간섭 방지) */
+      const sig = wsSignature();
+      if (sig === wsLastSig && gm.childElementCount) {
+        wsPaintProgress();
+        wsSetTab(wsTab);
+        return;
+      }
+      wsLastSig = sig;
 
       /* 다시 그려도 보던 위치를 잃지 않게 */
       const keep = [];
@@ -9661,6 +9687,11 @@
       wsSetTab(wsTab);
 
       keep.forEach(function (k) { k.el.scrollLeft = k.l; k.el.scrollTop = k.t; });
+
+      /* 시트를 열어 둔 상태에서 다시 그렸으면 그 블록 표시를 다시 붙인다 */
+      if (wsSheetKey) {
+        document.querySelectorAll('.ws-blk[data-ws-key="' + wsSheetKey + '"]').forEach(function (el) { el.classList.add('active'); });
+      }
     }
 
     function wsSetTab(tab) {
@@ -9761,6 +9792,7 @@
       wsSetDone(r.child, r.day, r.it.id, on);
       document.querySelectorAll('.ws-blk[data-ws-key="' + key + '"]').forEach(function (el) { el.classList.toggle('done', on); });
       wsPaintProgress();
+      wsLastSig = wsSignature();
       if (wsSheetKey === key) wsPaintSheetChk();
     }
 
