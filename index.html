@@ -4001,7 +4001,7 @@
         <div class="rd-earn-val" id="rdEarnBc">0원</div>
       </div>
     </div>
-    <div class="rd-earn-note">아이 책은 다 읽으면 토스 적립에 자동으로 쌓여요 · 그리스 로마 신화 +300원 · 그 외 모든 책 +500원</div>
+    <div class="rd-earn-note">아이 책은 다 읽으면 토스 적립에 자동으로 쌓여요 · 그리스 로마 신화 +300원 · 영어책(AR) +1,000원 · 그 외 한글책 +500원</div>
 
     <!-- 💰 독서 적립금 입금 확인: 총 적립 / 입금 완료 / 미입금 · 입금 내역(취소 가능) -->
     <div class="rt-section" style="margin-top: 4px;">
@@ -4231,15 +4231,16 @@
     ];
     // 독서기록장은 두 아이 중심으로 쓴다 (엄마·아빠 항목은 옛 기록 호환용으로만 남김)
     const READ_KIDS = READ_PEOPLE.filter(p => p.key === 'mj' || p.key === 'bc');
-    // 1권당 독서 토스 적립 기준 — 한글·영어 모두 500원, '그리스 로마 신화'만 300원 (기타는 0원)
+    // 1권당 독서 토스 적립 기준 — 영어책(AR) 1,000원, 한글책 500원, '그리스 로마 신화'만 300원 (기타는 0원)
 
-    // 실제 적립금 계산: 아이(MJ·BC)의 한글책·영어책(AR)은 500원,
+    // 실제 적립금 계산: 아이(MJ·BC)의 영어책(AR)은 1,000원, 한글책은 500원,
     // 제목에 '그리스'+'신화'가 들어간 책(띄어쓰기 무관, 예: 그리스 로마 신화 37)은 300원
     function readEarnFor(who, type, title) {
       if (who !== 'mj' && who !== 'bc') return 0;
       if (type !== 'ko' && type !== 'en') return 0;
       const t = String(title || '').replace(/\s+/g, '');
       if (t.indexOf('그리스') !== -1 && t.indexOf('신화') !== -1) return 300;
+      if (type === 'en') return 1000;
       return 500;
     }
 
@@ -5781,9 +5782,9 @@
       if (isMj) {
         extraBonus += (s.bonus.mj.extraWorksheet || 0) * 100;
         extraBonus += (s.bonus.mj.thickKoreanBook || 0) * 500;
-        extraBonus += (s.bonus.mj.englishBook || 0) * 500;
+        extraBonus += (s.bonus.mj.englishBook || 0) * 1000;
       } else {
-        extraBonus += (s.bonus.bc.englishBook || 0) * 500;
+        extraBonus += (s.bonus.bc.englishBook || 0) * 1000;
         extraBonus += (s.bonus.bc.normalKoreanBook || 0) * 200;
         extraBonus += (s.bonus.bc.extraWorksheet || 0) * 100;
       }
@@ -8578,10 +8579,10 @@
         const cur = s.bonus.mj;
         bonusSec.appendChild(createBonusRow('추가 문제집 풀기', '1장당 +100원', '📝', cur.extraWorksheet || 0, 'extraWorksheet'));
         bonusSec.appendChild(createBonusRow('두꺼운 책(한글) 읽기', '1권당 +500원', '📚', cur.thickKoreanBook || 0, 'thickKoreanBook'));
-        bonusSec.appendChild(createBonusRow('영어책 읽기 (예: 호양이달)', '1권당 +500원', '📕', cur.englishBook || 0, 'englishBook'));
+        bonusSec.appendChild(createBonusRow('영어책 읽기 (예: 호양이달)', '1권당 +1,000원', '📕', cur.englishBook || 0, 'englishBook'));
       } else {
         const cur = s.bonus.bc;
-        bonusSec.appendChild(createBonusRow('영어 책 한 권 읽기', '1권당 +500원', '📕', cur.englishBook || 0, 'englishBook'));
+        bonusSec.appendChild(createBonusRow('영어 책 한 권 읽기', '1권당 +1,000원', '📕', cur.englishBook || 0, 'englishBook'));
         bonusSec.appendChild(createBonusRow('보통 한글 책 읽기', '1권당 +200원', '📖', cur.normalKoreanBook || 0, 'normalKoreanBook'));
         bonusSec.appendChild(createBonusRow('추가 문제집 풀기', '1장당 +100원', '📝', cur.extraWorksheet || 0, 'extraWorksheet'));
       }
