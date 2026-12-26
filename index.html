@@ -7384,9 +7384,16 @@
 
       const row = it => {
         const earn = readEarnFor(it.who, it.type, it.title);
-        const earnBadge = earn > 0 ? `<span class="rt-earn-badge">+${earn.toLocaleString()}원</span>` : '';
+        // 이미 다 읽은 책은 그때 기록된 적립금(저장된 earn)을 그대로 보여준다 — 단가가 바뀌어도 지난 기록과 합계가 어긋나지 않게
+        let shownEarn = earn;
+        if (it.done) {
+          const lid = linkedReadingLogId(it);
+          const lg = lid ? (Array.isArray(s.readingLogs) ? s.readingLogs : []).find(r => r.id === lid) : null;
+          if (lg) shownEarn = Math.max(0, Number(lg.earn) || 0);
+        }
+        const earnBadge = shownEarn > 0 ? `<span class="rt-earn-badge">+${shownEarn.toLocaleString()}원</span>` : '';
         const linkedTag = it.done
-          ? `<span class="rt-linked">✅ 다 읽은 책 기록${earn > 0 ? ' +' + earn.toLocaleString() + '원' : ''}</span>`
+          ? `<span class="rt-linked">✅ 다 읽은 책 기록${shownEarn > 0 ? ' +' + shownEarn.toLocaleString() + '원' : ''}</span>`
           : '';
         return `
         <div class="rt-item ${it.done ? 'done' : ''}">
